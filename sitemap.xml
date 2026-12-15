@@ -2,16 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- الصفحة الرئيسية (الأصل) -->
   <url>
-    <loc>https://tofastest.netlify.app/</loc>
-    <lastmod>2026-02-20</lastmod>
+    <loc>https://tofass.vercel.app/</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   
   <!-- صفحة النتائج (الأكثر أهمية) -->
   <url>
-    <loc>https://tofastest.netlify.app/result.html</loc>
-    <lastmod>2026-02-20</lastmod>
+    <loc>https://tofass.vercel.app/result.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

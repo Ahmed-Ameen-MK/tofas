@@ -1884,253 +1884,146 @@
 <style></style>
 
 <!-- =============================================
-   Yuica Ad — ضعه قبل إغلاق </body> مباشرة
-   - خلفية حمراء + خط Cairo
-   - جمل تُكتب وتختفي بالتسلسل
+   إعلان دوري العباقرة — قبل إغلاق </body>
    - أول ظهور: بعد 10 ثواني
    - تكرار: كل دقيقتين
+   - غيّر رابط المنصة من المتغير GENIUS_URL
    ============================================= -->
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 
 <style>
-#yuica-ad-label {
-  position: fixed;
-  z-index: 99998;
-  top: 0; left: 50%;
+#gl-ad-label {
+  position: fixed; z-index: 99998; top: 0; left: 50%;
   transform: translateX(-50%);
-  background: rgba(0,0,0,0.6);
-  color: rgba(255,255,255,0.7);
-  font-family: 'Cairo', sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  padding: 3px 16px;
-  border-radius: 0 0 10px 10px;
-  display: none;
+  background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.7);
+  font-family: 'Cairo', sans-serif; font-size: 11px; letter-spacing: 2px;
+  padding: 3px 16px; border-radius: 0 0 10px 10px; display: none;
 }
-#yuica-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 99999;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-  font-family: 'Cairo', sans-serif;
+#gl-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 99999; opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease; font-family: 'Cairo', sans-serif;
 }
-#yuica-overlay.yuica-show {
-  opacity: 1;
-  pointer-events: all;
+#gl-overlay.gl-show { opacity: 1; pointer-events: all; }
+#gl-modal {
+  position: relative; width: min(500px, 94vw); min-height: 540px;
+  background: linear-gradient(160deg, #1b0a4a 0%, #4a1a9c 50%, #1b0a4a 100%);
+  border-radius: 22px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 60px rgba(90,40,200,0.5);
 }
-#yuica-modal {
-  position: relative;
-  width: min(500px, 94vw);
-  min-height: 560px;
-  background: linear-gradient(160deg, #8b0000 0%, #c0000a 45%, #8b0000 100%);
-  border-radius: 22px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 10px 60px rgba(160,0,0,0.5);
-}
-.yuica-pattern {
-  position: absolute; inset: 0;
-  opacity: 0.07;
-  background-image: repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);
-  background-size: 20px 20px;
-  pointer-events: none;
-}
-.yuica-glow-t {
+.gl-glow-t {
   position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
   width: 420px; height: 300px;
-  background: radial-gradient(ellipse, rgba(255,200,0,0.18) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(255,200,0,0.22) 0%, transparent 70%);
   pointer-events: none;
 }
-.yuica-glow-b {
+.gl-glow-b {
   position: absolute; bottom: -80px; left: 50%; transform: translateX(-50%);
   width: 420px; height: 300px;
-  background: radial-gradient(ellipse, rgba(255,80,0,0.15) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(0,200,255,0.18) 0%, transparent 70%);
   pointer-events: none;
 }
-#yuica-skip-btn {
+#gl-skip-btn {
   position: absolute; top: 14px; right: 16px;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.3);
-  color: rgba(255,255,255,0.85);
-  font-size: 13px; padding: 5px 14px;
-  border-radius: 20px; cursor: pointer;
-  font-family: 'Cairo', sans-serif; z-index: 10;
-  transition: background 0.2s;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.85); font-size: 13px; padding: 5px 14px;
+  border-radius: 20px; cursor: pointer; font-family: 'Cairo', sans-serif;
+  z-index: 10; transition: background 0.2s;
 }
-#yuica-skip-btn:hover:not(:disabled) { background: rgba(255,255,255,0.22); }
-#yuica-skip-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-#yuica-inner {
-  position: relative; z-index: 1;
-  text-align: center;
-  padding: 44px 32px 36px;
-  width: 100%;
+#gl-skip-btn:hover:not(:disabled) { background: rgba(255,255,255,0.22); }
+#gl-skip-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#gl-inner {
+  position: relative; z-index: 1; text-align: center;
+  padding: 44px 30px 36px; width: 100%;
 }
-.yuica-badge {
-  display: inline-block;
-  background: rgba(255,220,0,0.15);
-  border: 1px solid rgba(255,220,0,0.5);
-  color: #ffd700;
-  font-size: 13px; letter-spacing: 1px;
-  padding: 5px 18px; border-radius: 20px;
-  margin-bottom: 18px; font-weight: 700;
+.gl-badge {
+  display: inline-block; background: rgba(255,220,0,0.15);
+  border: 1px solid rgba(255,220,0,0.5); color: #ffd700;
+  font-size: 13px; padding: 5px 18px; border-radius: 20px;
+  margin-bottom: 16px; font-weight: 700;
 }
-.yuica-logo {
-  font-size: 72px; font-weight: 900;
+.gl-icon { font-size: 56px; line-height: 1; margin-bottom: 6px; }
+.gl-logo {
+  font-size: 46px; font-weight: 900; line-height: 1.2; margin-bottom: 4px;
   background: linear-gradient(90deg, #ffd700, #ffffff, #ffd700);
   background-size: 200% auto;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: yLogoShimmer 2.5s linear infinite;
-  line-height: 1; margin-bottom: 4px;
+  background-clip: text; animation: glShimmer 2.5s linear infinite;
 }
-@keyframes yLogoShimmer {
-  0%   { background-position: 0% center; }
+@keyframes glShimmer {
+  0% { background-position: 0% center; }
   100% { background-position: 200% center; }
 }
-.yuica-live {
-  color: #ffd700; font-size: 13px; font-weight: 700;
-  animation: yBlink 1s step-end infinite;
-  margin-bottom: 26px;
+.gl-sub { color: #ffd700; font-size: 15px; font-weight: 700; margin-bottom: 22px; }
+.gl-features {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 26px; text-align: right;
 }
-@keyframes yBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-#yuica-tw-wrap {
-  min-height: 100px;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 24px;
+.gl-feature {
+  background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; padding: 10px 16px; color: #fff;
+  font-size: 16px; font-weight: 700;
 }
-#yuica-tw {
-  color: #fff;
-  font-size: 21px; font-weight: 700;
-  line-height: 1.65; text-align: center;
-  max-width: 360px;
-  border-right: 3px solid #ffd700;
-  white-space: pre-wrap; word-break: break-word;
-  padding-right: 4px;
-}
-.yuica-dots {
-  display: flex; justify-content: center; gap: 7px;
-  margin-bottom: 24px;
-}
-.yuica-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: rgba(255,220,0,0.4);
-  animation: yDotPulse 1.2s ease-in-out infinite;
-}
-.yuica-dot:nth-child(2) { animation-delay: 0.2s; }
-.yuica-dot:nth-child(3) { animation-delay: 0.4s; }
-@keyframes yDotPulse {
-  0%,100% { opacity: 0.3; transform: scale(1); }
-  50%      { opacity: 1;   transform: scale(1.4); background: #ffd700; }
-}
-.yuica-cta-btn {
-  display: inline-block;
-  background: linear-gradient(90deg, #ffd700, #ffb300);
-  color: #8b0000;
-  font-size: 17px; font-weight: 900;
-  padding: 14px 44px; border-radius: 50px;
-  border: none; cursor: pointer;
+.gl-cta-btn {
+  display: inline-block; background: linear-gradient(90deg, #ffd700, #ffb300);
+  color: #2a0d6b; font-size: 17px; font-weight: 900;
+  padding: 14px 44px; border-radius: 50px; border: none; cursor: pointer;
   font-family: 'Cairo', sans-serif;
   box-shadow: 0 4px 28px rgba(255,180,0,0.45);
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.yuica-cta-btn:hover  { transform: scale(1.05); box-shadow: 0 6px 36px rgba(255,180,0,0.65); }
-.yuica-cta-btn:active { transform: scale(0.97); }
+.gl-cta-btn:hover { transform: scale(1.05); box-shadow: 0 6px 36px rgba(255,180,0,0.65); }
+.gl-cta-btn:active { transform: scale(0.97); }
 </style>
 
-<!-- إشارة "إعلان" فوق الشاشة -->
-<div id="yuica-ad-label">إعلان</div>
+<div id="gl-ad-label">إعلان</div>
 
-<!-- الإعلان -->
-<div id="yuica-overlay" role="dialog" aria-label="إعلان Yuica">
-  <div id="yuica-modal">
-    <div class="yuica-pattern"></div>
-    <div class="yuica-glow-t"></div>
-    <div class="yuica-glow-b"></div>
-    <button id="yuica-skip-btn" disabled>تخطي <span id="yuica-skip-count">5</span></button>
-    <div id="yuica-inner">
-      <div class="yuica-badge">🇪🇬 أول ذكاء اصطناعي مصري</div>
-      <div class="yuica-logo">Yuica</div>
-      <div class="yuica-live">● انطلق اليووووم</div>
-      <div id="yuica-tw-wrap">
-        <div id="yuica-tw"></div>
+<div id="gl-overlay" role="dialog" aria-label="إعلان دوري العباقرة">
+  <div id="gl-modal">
+    <div class="gl-glow-t"></div>
+    <div class="gl-glow-b"></div>
+    <button id="gl-skip-btn" disabled>تخطي <span id="gl-skip-count">5</span></button>
+    <div id="gl-inner">
+      <div class="gl-badge">🏆 منصة المسابقات الثقافية</div>
+      <div class="gl-icon">🧠</div>
+      <div class="gl-logo">دوري العباقرة</div>
+      <div class="gl-sub">تحدي أناس حقيقيين أونلاين</div>
+      <div class="gl-features">
+        <div class="gl-feature">⚔️ تحدّى لاعبين حقيقيين في وقت فعلي</div>
+        <div class="gl-feature">📚 أسئلة ثقافية في كل المجالات</div>
+        <div class="gl-feature">🥇 اكسب نقاط وتصدّر ترتيب العباقرة</div>
       </div>
-      <div class="yuica-dots">
-        <div class="yuica-dot"></div>
-        <div class="yuica-dot"></div>
-        <div class="yuica-dot"></div>
-      </div>
-      <button class="yuica-cta-btn" onclick="window.open('https://yuica.netlify.app','_blank')">اكتشف Yuica الآن ←</button>
+      <button class="gl-cta-btn" id="gl-cta">العب الآن ←</button>
     </div>
   </div>
 </div>
 
 <script>
 (function(){
-  var phrases = [
-    "مش بس ذكاء اصطناعي...\nده حلم مصري بقى حقيقة!",
-    "بيفهم عربي زيّك تمامًا\nويكلّمك بلغتك!",
-    "أول AI صُنع في مصر\nللمصريين وللعرب!",
-    "مش محتاج تترجم\nاسأله بالعربي وهو يجاوبك!",
-    "الذكاء الاصطناعي وصل مصر\nجرّب Yuica دلوقتي!",
-    "سريع، ذكي، وبيفهم ثقافتنا\nYuica هو المستقبل!",
-    "مش VPN... مش ترجمة\nYuica مصري زيّك!",
-    "جرّبه دلوقتي مجانًا\nوشوف الفرق بنفسك!",
-    "تكنولوجيا صُنعت بأيدي مصرية\nافتخر وجرّبها!",
-    "Yuica بيتعلم كل يوم\nعشان يكون الأفضل ليك!"
-  ];
+  // ضع هنا رابط منصة دوري العباقرة
+  var GENIUS_URL = 'https://example.com/';
 
-  var overlay     = document.getElementById('yuica-overlay');
-  var adLabel     = document.getElementById('yuica-ad-label');
-  var skipBtn     = document.getElementById('yuica-skip-btn');
-  var twEl        = document.getElementById('yuica-tw');
-  var phraseIdx   = 0;
-  var typing      = false;
-  var skipTimer   = null;
+  var overlay = document.getElementById('gl-overlay');
+  var adLabel = document.getElementById('gl-ad-label');
+  var skipBtn = document.getElementById('gl-skip-btn');
+  var skipTimer = null;
 
-  function sleep(ms){ return new Promise(function(r){setTimeout(r,ms)}); }
-
-  async function typePhrase(text){
-    twEl.textContent = '';
-    for(var i=0; i<text.length; i++){
-      if(!typing) return;
-      twEl.textContent += text[i];
-      await sleep(text[i]==='\n' ? 200 : 55);
-    }
-    await sleep(1700);
-    while(twEl.textContent.length > 0){
-      if(!typing) return;
-      twEl.textContent = twEl.textContent.slice(0, -1);
-      await sleep(28);
-    }
-    await sleep(350);
-  }
-
-  async function startTyping(){
-    typing = true;
-    while(typing){
-      await typePhrase(phrases[phraseIdx]);
-      phraseIdx = (phraseIdx + 1) % phrases.length;
-    }
-  }
+  document.getElementById('gl-cta').addEventListener('click', function(){
+    window.open(GENIUS_URL, '_blank');
+  });
 
   function startSkipCountdown(){
     skipBtn.disabled = true;
     var count = 5;
-    skipBtn.innerHTML = 'تخطي <span id="yuica-skip-count">' + count + '</span>';
-    var countEl = document.getElementById('yuica-skip-count');
+    skipBtn.innerHTML = 'تخطي <span id="gl-skip-count">' + count + '</span>';
+    var countEl = document.getElementById('gl-skip-count');
     skipTimer = setInterval(function(){
       count--;
       if(count > 0){ countEl.textContent = count; }
-      else{
+      else {
         clearInterval(skipTimer);
         skipBtn.disabled = false;
         skipBtn.innerHTML = 'تخطي ✕';
@@ -2138,36 +2031,32 @@
     }, 1000);
   }
 
-  function yuicaShow(){
-    overlay.classList.add('yuica-show');
+  function glShow(){
+    overlay.classList.add('gl-show');
     adLabel.style.display = 'block';
     startSkipCountdown();
-    if(!typing) startTyping();
   }
 
-  function yuicaHide(){
-    overlay.classList.remove('yuica-show');
+  function glHide(){
+    overlay.classList.remove('gl-show');
     adLabel.style.display = 'none';
     clearInterval(skipTimer);
-    typing = false;
-    twEl.textContent = '';
   }
 
   skipBtn.addEventListener('click', function(){
-    if(!skipBtn.disabled) yuicaHide();
+    if(!skipBtn.disabled) glHide();
   });
 
   setTimeout(function(){
-    yuicaShow();
+    glShow();
     setInterval(function(){
-      yuicaHide();
-      setTimeout(yuicaShow, 700);
+      glHide();
+      setTimeout(glShow, 700);
     }, 120000);
   }, 10000);
-
 })();
 </script>
-<!-- ============ نهاية كود Yuica ============ -->
+<!-- ============ نهاية إعلان دوري العباقرة ============ -->
 
 <style></style>
 <script></script>
