@@ -16,10 +16,27 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- اختبار الصف الثاني بكالوريا 2027 -->
+  <url>
+    <loc>https://tofass.vercel.app/baccalaurate2-exam-mock.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- مقال: متى تظهر نتيجة توفاس 2026 -->
+  <url>
+    <loc>https://tofass.vercel.app/when-tofas-result-2026.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- شروط الاستخدام -->
   <url>
     <loc>https://tofass.vercel.app/terms.html</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>
