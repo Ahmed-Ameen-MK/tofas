@@ -12,7 +12,7 @@
     <link rel="icon" href="https://me-tp.qureo.education/favicon/favicon_48.png"/>
 
 
-    <!-- Popunder controlled manually - loaded on demand only -->
+    <!-- البوبندر يعمل من فتح الموقع ويتوقف أثناء الاختبار -->
 
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -886,64 +886,6 @@
             margin: 0 auto;
         }
 
-        /* مودال مشاهدة الإعلان */
-        .ad-modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.7);
-            z-index: 99999;
-            align-items: center;
-            justify-content: center;
-        }
-        .ad-modal-overlay.active {
-            display: flex;
-        }
-        .ad-modal-box {
-            background: white;
-            border-radius: 16px;
-            padding: 35px 30px 25px;
-            max-width: 420px;
-            width: 90%;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            direction: rtl;
-        }
-        .ad-modal-box i.ad-icon {
-            font-size: 3rem;
-            color: var(--warning);
-            margin-bottom: 15px;
-            display: block;
-        }
-        .ad-modal-box h3 {
-            color: var(--dark-blue);
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-        }
-        .ad-modal-box p {
-            color: var(--text-light);
-            font-size: 1rem;
-            margin-bottom: 25px;
-            line-height: 1.7;
-        }
-        .ad-modal-btn {
-            background: var(--warning);
-            color: var(--text-dark);
-            border: none;
-            border-radius: 10px;
-            padding: 14px 30px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.2s;
-        }
-        .ad-modal-btn:hover {
-            background: #e6a800;
-            transform: translateY(-2px);
-        }
-
         /* التجاوب مع الشاشات المختلفة */
         @media (max-width: 768px) {
             .header .container {
@@ -1282,18 +1224,6 @@
         </section>
     </main>
 
-    <!-- مودال مشاهدة الإعلان -->
-    <div class="ad-modal-overlay" id="ad-modal-overlay">
-        <div class="ad-modal-box">
-            <i class="fas fa-play-circle ad-icon"></i>
-            <h3 id="ad-modal-title">من فضلك شاهد الإعلان</h3>
-            <p id="ad-modal-text">لمتابعة الاختبار، يرجى مشاهدة إعلان قصير واحد للدعم.</p>
-            <button class="ad-modal-btn" id="ad-modal-ok">
-                <i class="fas fa-hand-pointer"></i> اضغط هنا أو في أي مكان لمشاهدة الإعلان
-            </button>
-        </div>
-    </div>
-
     <!-- الفوتر -->
     <footer class="footer">
         <div class="container">
@@ -1493,6 +1423,14 @@
             // إعداد مستمعي الأحداث
             setupEventListeners();
             
+            // بعد إعادة التحميل لبدء الاختبار: بدون بوبندر
+            if (location.hash === START_HASH) {
+                history.replaceState(null, '', location.pathname + location.search);
+                doStartTest();
+            } else {
+                enablePopunder();
+            }
+            
             console.log('تم تهيئة التطبيق بنجاح');
         });
 
@@ -1556,73 +1494,35 @@
         }
 
         // ===== نظام إدارة البوب أندر =====
-        let popunderActive = false;       // هل الكود محمَّل ونشط الآن؟
-        let popunderScriptEl = null;      // مرجع لعنصر السكريبت المحمَّل
-        let popunderPending = null;       // الدالة التي ستُنفَّذ بعد اللمس
+        // يعمل من أول فتح الموقع، ولا يُحمَّل أبداً أثناء الاختبار.
+        // حذف عنصر السكريبت لا يوقف الإعلان بعد تشغيله، لذلك تُعاد
+        // تهيئة الصفحة بدونه عند بدء الاختبار.
+        const START_HASH = '#start-test';
+        let popunderLoaded = false;
+        let restarting = false;
 
-        // تحميل سكريبت البوب أندر وتفعيله
         function enablePopunder() {
-            if (popunderActive) return;
-            popunderActive = true;
-            popunderScriptEl = document.createElement('script');
-            popunderScriptEl.type = 'text/javascript';
-            popunderScriptEl.setAttribute('data-cfasync', 'false');
-            popunderScriptEl.src = 'https://4xfreedom.com/1/94c1fa2518837d43bfb0165cf517ea65';
-            document.body.appendChild(popunderScriptEl);
+            if (popunderLoaded) return;
+            popunderLoaded = true;
+            const script = document.createElement('script');
+            script.setAttribute('data-cfasync', 'false');
+            script.src = 'https://4xfreedom.com/1/94c1fa2518837d43bfb0165cf517ea65';
+            document.body.appendChild(script);
         }
 
-        // إيقاف وإزالة سكريبت البوب أندر
-        function disablePopunder() {
-            popunderActive = false;
-            if (popunderScriptEl && popunderScriptEl.parentNode) {
-                popunderScriptEl.parentNode.removeChild(popunderScriptEl);
-                popunderScriptEl = null;
-            }
-        }
-
-        // إظهار مودال الإعلان وتفعيل البوب أندر فوراً
-        function showAdModal(titleText, bodyText, callback) {
-            document.getElementById('ad-modal-title').textContent = titleText;
-            document.getElementById('ad-modal-text').textContent = bodyText;
-            document.getElementById('ad-modal-overlay').classList.add('active');
-            popunderPending = callback;
-
-            // تحميل الكود فور ظهور الرسالة
-            enablePopunder();
-
-            // استمع لأول لمس/ضغط في أي مكان على الشاشة
-            function onAnyTouch(e) {
-                // إزالة المستمع فوراً حتى لا يُنفَّذ مرة ثانية
-                document.removeEventListener('click', onAnyTouch, true);
-                document.removeEventListener('touchend', onAnyTouch, true);
-
-                // إخفاء الرسالة
-                document.getElementById('ad-modal-overlay').classList.remove('active');
-
-                // إيقاف البوب أندر بعد فتحه مرة واحدة
-                setTimeout(function() {
-                    disablePopunder();
-                }, 300);
-
-                // تنفيذ الإجراء المعلق (بدء الاختبار أو عرض النتيجة)
-                if (typeof popunderPending === 'function') {
-                    popunderPending();
-                    popunderPending = null;
-                }
-            }
-
-            // استخدم capture:true حتى يُنفَّذ قبل أي حدث آخر
-            document.addEventListener('click', onAnyTouch, true);
-            document.addEventListener('touchend', onAnyTouch, true);
-        }
-
-        // بدء الاختبار (بعد مشاهدة الإعلان)
+        // بدء الاختبار
         function startTest() {
-            showAdModal(
-                'من فضلك شاهد الإعلان',
-                'لبدء الاختبار، يرجى مشاهدة إعلان قصير واحد للدعم.',
-                function() { doStartTest(); }
-            );
+            if (!popunderLoaded) {
+                doStartTest();
+                return;
+            }
+            if (restarting) return;
+            restarting = true;
+            // مهلة قصيرة حتى يفتح الإعلان من هذه الضغطة، ثم صفحة نظيفة للاختبار
+            setTimeout(function() {
+                history.replaceState(null, '', START_HASH);
+                location.reload();
+            }, 500);
         }
 
         // بدء الاختبار الفعلي
@@ -1808,17 +1708,13 @@
             }
         }
 
-        // تقديم الاختبار (بعد مشاهدة الإعلان)
+        // تقديم الاختبار
         function submitTest() {
             // إيقاف العداد
             if (currentTest.timerInterval) {
                 clearInterval(currentTest.timerInterval);
             }
-            showAdModal(
-                'لمعرفة النتيجة شاهد الإعلان',
-                'لعرض نتيجتك، يرجى مشاهدة إعلان قصير واحد للدعم.',
-                function() { doShowResults(); }
-            );
+            doShowResults();
         }
 
         // عرض النتائج الفعلي
@@ -1832,6 +1728,10 @@
             
             // تحديث عرض النتائج
             updateResultsDisplay(results);
+            
+            // انتهى الاختبار: إعادة تشغيل البوبندر
+            // (مؤجل حتى لا تفتح ضغطة "إنهاء الاختبار" إعلاناً)
+            setTimeout(enablePopunder, 0);
         }
 
         // حساب النتائج
@@ -1957,7 +1857,7 @@
         // إعادة الاختبار
         function retryTest() {
             document.getElementById('mistakes-section').classList.add('hidden');
-            doStartTest();
+            startTest();
         }
 
         // العودة للصفحة الرئيسية
