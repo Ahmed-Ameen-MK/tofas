@@ -12,7 +12,6 @@
     <link rel="icon" href="https://me-tp.qureo.education/favicon/favicon_48.png"/>
 
 
-    <!-- Popunder controlled manually - loaded on demand only -->
 
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -886,64 +885,6 @@
             margin: 0 auto;
         }
 
-        /* مودال مشاهدة الإعلان */
-        .ad-modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0,0,0,0.7);
-            z-index: 99999;
-            align-items: center;
-            justify-content: center;
-        }
-        .ad-modal-overlay.active {
-            display: flex;
-        }
-        .ad-modal-box {
-            background: white;
-            border-radius: 16px;
-            padding: 35px 30px 25px;
-            max-width: 420px;
-            width: 90%;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            direction: rtl;
-        }
-        .ad-modal-box i.ad-icon {
-            font-size: 3rem;
-            color: var(--warning);
-            margin-bottom: 15px;
-            display: block;
-        }
-        .ad-modal-box h3 {
-            color: var(--dark-blue);
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-        }
-        .ad-modal-box p {
-            color: var(--text-light);
-            font-size: 1rem;
-            margin-bottom: 25px;
-            line-height: 1.7;
-        }
-        .ad-modal-btn {
-            background: var(--warning);
-            color: var(--text-dark);
-            border: none;
-            border-radius: 10px;
-            padding: 14px 30px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.2s;
-        }
-        .ad-modal-btn:hover {
-            background: #e6a800;
-            transform: translateY(-2px);
-        }
-
         /* الأكواد: دائماً من اليسار لليمين */
         .code-block {
             direction: ltr;
@@ -1129,7 +1070,7 @@
 
         <!-- إعلان بانر عرض كامل -->
         <div style="width: 100%; overflow: hidden; text-align: center; margin: 10px 0;"> 
-        <script type="text/javascript"> atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : window.innerWidth || screen.width, 'params' : {} }; </script>
+        <script type="text/javascript"> atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} }; </script>
         <script type="text/javascript" src="https://dcengg.org/22/80991848e8484556412a1666bd8d164f" data-cfasync="false"></script>
         </div>
         <!-- معلومات عن الاختبار -->
@@ -1163,7 +1104,7 @@
 
         <!-- إعلان بانر عرض كامل -->
         <div style="width: 100%; overflow: hidden; text-align: center; margin: 10px 0;">
-            <script type="text/javascript"> atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : window.innerWidth || screen.width, 'params' : {} }; </script>
+            <script type="text/javascript"> atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} }; </script>
         <script type="text/javascript" src="https://dcengg.org/22/80991848e8484556412a1666bd8d164f" data-cfasync="false"></script>
         </div>
         <!-- شاشة الاختبار (ستظهر بعد النقر على ابدأ الاختبار) -->
@@ -1307,18 +1248,6 @@
             </div>
         </section>
     </main>
-
-    <!-- مودال مشاهدة الإعلان -->
-    <div class="ad-modal-overlay" id="ad-modal-overlay">
-        <div class="ad-modal-box">
-            <i class="fas fa-play-circle ad-icon"></i>
-            <h3 id="ad-modal-title">من فضلك شاهد الإعلان</h3>
-            <p id="ad-modal-text">لمتابعة الاختبار، يرجى مشاهدة إعلان قصير واحد للدعم.</p>
-            <button class="ad-modal-btn" id="ad-modal-ok">
-                <i class="fas fa-hand-pointer"></i> اضغط هنا أو في أي مكان لمشاهدة الإعلان
-            </button>
-        </div>
-    </div>
 
     <!-- الفوتر -->
     <footer class="footer">
@@ -1737,74 +1666,9 @@
             console.log('تم إعداد جميع مستمعي الأحداث');
         }
 
-        // ===== نظام إدارة البوب أندر =====
-        let popunderActive = false;       // هل الكود محمَّل ونشط الآن؟
-        let popunderScriptEl = null;      // مرجع لعنصر السكريبت المحمَّل
-        let popunderPending = null;       // الدالة التي ستُنفَّذ بعد اللمس
-
-        // تحميل سكريبت البوب أندر وتفعيله
-        function enablePopunder() {
-            if (popunderActive) return;
-            popunderActive = true;
-            popunderScriptEl = document.createElement('script');
-            popunderScriptEl.type = 'text/javascript';
-            popunderScriptEl.setAttribute('data-cfasync', 'false');
-            popunderScriptEl.src = 'https://4xfreedom.com/1/94c1fa2518837d43bfb0165cf517ea65';
-            document.body.appendChild(popunderScriptEl);
-        }
-
-        // إيقاف وإزالة سكريبت البوب أندر
-        function disablePopunder() {
-            popunderActive = false;
-            if (popunderScriptEl && popunderScriptEl.parentNode) {
-                popunderScriptEl.parentNode.removeChild(popunderScriptEl);
-                popunderScriptEl = null;
-            }
-        }
-
-        // إظهار مودال الإعلان وتفعيل البوب أندر فوراً
-        function showAdModal(titleText, bodyText, callback) {
-            document.getElementById('ad-modal-title').textContent = titleText;
-            document.getElementById('ad-modal-text').textContent = bodyText;
-            document.getElementById('ad-modal-overlay').classList.add('active');
-            popunderPending = callback;
-
-            // تحميل الكود فور ظهور الرسالة
-            enablePopunder();
-
-            // استمع لأول لمس/ضغط في أي مكان على الشاشة
-            function onAnyTouch(e) {
-                // إزالة المستمع فوراً حتى لا يُنفَّذ مرة ثانية
-                document.removeEventListener('click', onAnyTouch, true);
-                document.removeEventListener('touchend', onAnyTouch, true);
-
-                // إخفاء الرسالة
-                document.getElementById('ad-modal-overlay').classList.remove('active');
-
-                // إيقاف البوب أندر بعد فتحه مرة واحدة
-                setTimeout(function() {
-                    disablePopunder();
-                }, 300);
-
-                // تنفيذ الإجراء المعلق (بدء الاختبار أو عرض النتيجة)
-                if (typeof popunderPending === 'function') {
-                    popunderPending();
-                    popunderPending = null;
-                }
-            }
-
-            // استخدم capture:true حتى يُنفَّذ قبل أي حدث آخر
-            document.addEventListener('click', onAnyTouch, true);
-            document.addEventListener('touchend', onAnyTouch, true);
-        }
-
-        // بدء الاختبار (بعد مشاهدة الإعلان)
+        // بدء الاختبار
         function startTest() {
-            showAdModal(
-                'من فضلك شاهد الإعلان',
-                'لبدء الاختبار، يرجى مشاهدة إعلان قصير واحد للدعم.',
-                function() { doStartTest(); }
-            );
+            doStartTest();
         }
 
         // بدء الاختبار الفعلي
@@ -1993,17 +1857,13 @@
             }
         }
 
-        // تقديم الاختبار (بعد مشاهدة الإعلان)
+        // تقديم الاختبار
         function submitTest() {
             // إيقاف العداد
             if (currentTest.timerInterval) {
                 clearInterval(currentTest.timerInterval);
             }
-            showAdModal(
-                'لمعرفة النتيجة شاهد الإعلان',
-                'لعرض نتيجتك، يرجى مشاهدة إعلان قصير واحد للدعم.',
-                function() { doShowResults(); }
-            );
+            doShowResults();
         }
 
         // عرض النتائج الفعلي
