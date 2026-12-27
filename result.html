@@ -958,6 +958,16 @@
             }
         }
     </style>
+    <style>
+        /* أزرار الفوتر: عمودان */
+        .footer-links { flex: 1 1 auto; min-width: min(100%, 340px); }
+        .footer .platform-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .footer .platform-link { min-width: 0; line-height: 1.5; }
+        .footer .platform-link i { flex-shrink: 0; }
+        @media (max-width: 768px) {
+            .footer .platform-link { padding: 10px; gap: 8px; font-size: .85rem; }
+        }
+    </style>
 </head>
 <body>
     
@@ -1179,7 +1189,7 @@
                             </div>
                             <div class="certificate-body">
                                 <p>تهانينا! لقد حصلت على نسبة <span id="certificate-score">80%</span> في نتيجة اختبار توفاس 2026.</p>
-                                <p>هذه النتيجة تجعلك مؤهلاً للحصول على شهادة توفاس في الامتحان الحقيقي.</p>
+                                <p>شهادة تقديرية للتحفيز، وليست وثيقة رسمية ولا تضمن النجاح في الامتحان الحقيقي.</p>
                                 <p class="certificate-date">تاريخ الإنجاز: <span id="cert-date"></span></p>
                             </div>
                             <div class="certificate-footer">
@@ -1218,20 +1228,14 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-links">
-                    <h3>منصات تعليمية مفيدة</h3>
+                    <h3>روابط مفيدة</h3>
                     <div class="platform-links">
-                        <a href="https://me-portal.qureo.education/login" target="_blank" class="platform-link qureo">
-                            <i class="fas fa-graduation-cap"></i>
-                            <span>منصة Qureo للبرمجة</span>
-                        </a>
-                        <a href="index.html" class="platform-link index">
-                            <i class="fa-solid fa-pen"></i>
-                            <span>اختبار توفاس التجريبي</span>
-                        </a>
-                        <a href="https://mobarmegeroad.netlify.app" target="_blank" class="platform-link mobarmej">
-                            <i class="fas fa-road"></i>
-                            <span>Mobarmege Road لتعلم البرمجة</span>
-                        </a>
+                        <a href="index.html" class="platform-link qureo"><i class="fas fa-laptop-code"></i><span>اختبار توفاس لأولى ثانوي</span></a>
+                        <a href="baccalaurate2-exam-mock.html" class="platform-link qureo"><i class="fas fa-code"></i><span>اختبار تانية بكالوريا</span></a>
+                        <a href="when-tofas-result-2026.html" class="platform-link mobarmej"><i class="fas fa-calendar-days"></i><span>موعد ظهور النتيجة</span></a>
+                        <a href="financial-literacy-platform.html" class="platform-link mobarmej"><i class="fas fa-coins"></i><span>منصة الثقافة المالية</span></a>
+                        <a href="terms.html" class="platform-link qureo"><i class="fas fa-file-contract"></i><span>شروط الاستخدام</span></a>
+                        <a href="https://me-portal.qureo.education/login" target="_blank" rel="noopener" class="platform-link qureo"><i class="fas fa-graduation-cap"></i><span>منصة Qureo التعليمية</span></a>
                     </div>
                 </div>
                 <div class="footer-info">
