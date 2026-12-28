@@ -1,550 +1,1909 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دوري العباقرة — تحدَّ العالم بمعرفتك</title>
-<meta name="description" content="مسابقة ثقافية أونلاين: العب مباريات مباشرة أمام لاعبين حقيقيين، اجمع نقاط الصدارة وتحدَّ العباقرة.">
-<meta name="keywords" content="دوري العباقرة, مسابقة, تحدي ثقافي أونلاين, اسئلة وأجوبة, dawry el 3bakera">
-<meta name="google-site-verification" content="6nlZ7R-1cDpMGzaXz-gFXbkZse5Py7SEpvhwygR4QDU" />
-<link rel="icon" type="image/png" href="/icon.png">
-<script src="/js/app-return.js"></script>
-<script src="/js/guard.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<link rel="stylesheet" href="/css/home.css">
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/index.css">
-<link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/week-games.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="K52LXkI1QWuhb37VrSIjf2abbsgOK21csY3tbUV8MbI" />
+    <title>TOFAS Practice Test | اختبار توفاس التجريبي | الصف الأول الثانوي | JavaScript</title>
+    <meta name="description" content="اختبار توفاس تجريبي في لغة جافا سكريبت للصف الأول الثانوي - 100 سؤال - اختبار تجريبي لتقييم مستوى الطلاب في JavaScript">
+    <meta name="keywords" content="توفاس, اختبار توفاس, جافا سكريبت, JavaScript, الصف الأول الثانوي, اختبار تجريبي, برمجة, TOFAS, اختبار جافا سكريبت">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="https://me-tp.qureo.education/favicon/favicon_48.png"/>
+
+
+    <!-- البوبندر يعمل من فتح الموقع ويتوقف أثناء الاختبار -->
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* أنماط عامة */
+        :root {
+            --primary-blue: #1a73e8;
+            --secondary-blue: #0d62d9;
+            --light-blue: #e8f0fe;
+            --dark-blue: #0d47a1;
+            --accent-blue: #4285f4;
+            --text-dark: #202124;
+            --text-light: #5f6368;
+            --background: #f8f9fa;
+            --white: #ffffff;
+            --success: #34a853;
+            --warning: #fbbc04;
+            --error: #ea4335;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* شريط التنقل */
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-right: 25px;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .nav a:hover {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .nav a:last-child {
+            margin-right: 0;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            min-height: calc(100vh - 200px);
+        }
+
+        /* قسم البطل */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 60px 0;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feature i {
+            font-size: 1.5rem;
+            color: var(--warning);
+        }
+
+        .produced-by {
+            margin-top: 30px;
+            font-size: 1.1rem;
+        }
+
+        .produced-by span {
+            font-weight: 700;
+            color: var(--warning);
+        }
+
+        .hero-action {
+            flex: 0 0 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* زر الاهتزاز */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 1.5s infinite;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background-color: var(--warning);
+            color: var(--text-dark);
+            box-shadow: 0 4px 15px rgba(251, 188, 4, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: #e6a800;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(251, 188, 4, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--light-blue);
+        }
+
+        .btn-tertiary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-tertiary:hover {
+            background-color: #f5f5f5;
+        }
+
+        .btn-text {
+            margin-left: 5px;
+        }
+
+        .btn-en {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* قسم عن الاختبار */
+        .about {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--warning);
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .warning {
+            background-color: #fff8e1;
+            border-right: 4px solid var(--warning);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .warning i {
+            color: var(--warning);
+            font-size: 1.5rem;
+        }
+
+        .topics {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .topics h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .topics ul {
+            list-style-type: none;
+        }
+
+        .topics li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .topics i {
+            color: var(--success);
+            margin-top: 3px;
+        }
+
+        /* تحديث قسم الاختبار */
+        .test-duration {
+            background-color: var(--light-blue);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .test-duration i {
+            color: var(--warning);
+        }
+
+        /* قسم الاختبار */
+        .test-section {
+            padding: 40px 0;
+        }
+
+        .test-header {
+            background-color: var(--white);
+            padding: 25px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+
+        .test-info h2 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .progress-info {
+            margin-top: 15px;
+        }
+
+        .progress-info span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .progress-bar {
+            width: 100%;
+            max-width: 400px;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--primary-blue);
+            width: 5%;
+            transition: width 0.5s ease;
+        }
+
+        .test-content {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+        }
+
+        .question-container {
+            margin-bottom: 40px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .question-type {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .question-number {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background-color: var(--background);
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background-color: #f0f7ff;
+            border-color: var(--primary-blue);
+        }
+
+        .option.selected {
+            background-color: var(--light-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .option input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .option label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* أزرار التنقل */
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        /* قسم النتائج */
+        .results-section {
+            padding: 60px 0;
+        }
+
+        .results-content {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .results-header {
+            margin-bottom: 40px;
+        }
+
+        .results-header h2 {
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+        }
+
+        .score-circle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            border: 8px solid var(--primary-blue);
+        }
+
+        .circle span {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .results-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .result-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            min-width: 150px;
+        }
+
+        .result-item.correct {
+            background-color: rgba(52, 168, 83, 0.1);
+            border: 2px solid var(--success);
+        }
+
+        .result-item.wrong {
+            background-color: rgba(234, 67, 53, 0.1);
+            border: 2px solid var(--error);
+        }
+
+        .result-item.total {
+            background-color: rgba(26, 115, 232, 0.1);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .result-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .correct .result-value {
+            color: var(--success);
+        }
+
+        .wrong .result-value {
+            color: var(--error);
+        }
+
+        .total .result-value {
+            color: var(--primary-blue);
+        }
+
+        .result-message {
+            background-color: var(--light-blue);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .results-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        /* الشهادة */
+        .certificate {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+            border: 2px dashed var(--primary-blue);
+            border-radius: var(--border-radius);
+            position: relative;
+        }
+
+        .certificate-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .certificate-header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .certificate-header h3 {
+            color: var(--dark-blue);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .certificate-logo {
+            width: 80px;
+            height: 80px;
+            background-color: var(--warning);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .certificate-logo i {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+
+        .certificate-body {
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .certificate-body p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .certificate-body span {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .certificate-date {
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .certificate-footer {
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .certificate-footer p {
+            color: var(--text-light);
+        }
+
+        /* قسم الأخطاء */
+        .mistakes-section {
+            padding: 60px 0;
+        }
+
+        .mistakes-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .mistakes-header h2 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .mistakes-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .mistake-item {
+            border: 1px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+
+        .mistake-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .mistake-question {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .mistake-answer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .answer-item {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .answer-wrong {
+            background-color: rgba(234, 67, 53, 0.1);
+            border-right: 4px solid var(--error);
+        }
+
+        .answer-correct {
+            background-color: rgba(52, 168, 83, 0.1);
+            border-right: 4px solid var(--success);
+        }
+
+        .answer-item h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .mistakes-actions {
+            text-align: center;
+        }
+
+        /* الفوتر */
+        .footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-links h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .platform-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .platform-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: var(--transition);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .platform-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .platform-link i {
+            font-size: 1.2rem;
+        }
+
+        .qureo i {
+            color: #34a853;
+        }
+
+        .mobarmej i {
+            color: #fbbc04;
+        }
+
+        .footer-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .footer-logo h3 {
+            color: var(--warning);
+            margin-bottom: 5px;
+            font-size: 1.5rem;
+        }
+
+        .footer-logo p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .copyright {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            line-height: 1.5;
+        }
+
+        /* إعلانات البانر - عرض كامل */
+        .banner-ad-wrapper {
+            width: 100vw;
+            position: relative;
+            right: 50%;
+            left: 50%;
+            margin-right: -50vw;
+            margin-left: -50vw;
+            overflow: hidden;
+            background: #f0f0f0;
+            text-align: center;
+        }
+        .banner-ad-wrapper iframe {
+            width: 100% !important;
+            max-width: 100vw !important;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 6px;
+                padding: 8px 12px;
+            }
+
+            .logo {
+                text-align: center;
+            }
+
+            .logo h1 {
+                font-size: 1.3rem;
+                margin-bottom: 0;
+            }
+
+            .logo p {
+                font-size: 0.8rem;
+            }
+
+            .nav {
+                display: flex;
+                justify-content: center;
+                flex-wrap: nowrap;
+                white-space: nowrap;
+                gap: 2px;
+            }
+
+            .nav a {
+                margin: 0;
+                padding: 5px 8px;
+                font-size: 0.85rem;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 14px 28px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .navigation-buttons button {
+                width: 100%;
+            }
+            
+            .results-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .result-item {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .results-actions {
+                flex-direction: column;
+            }
+            
+            .results-actions button {
+                width: 100%;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .test-duration {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .progress-bar {
+                max-width: 100%;
+            }
+        }
+    </style>
+    <style>
+        /* أزرار الفوتر: عمودان */
+        .footer-links { flex: 1 1 auto; min-width: min(100%, 340px); }
+        .footer .platform-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .footer .platform-link { min-width: 0; line-height: 1.5; }
+        .footer .platform-link i { flex-shrink: 0; }
+        @media (max-width: 768px) {
+            .footer .platform-link { padding: 10px; gap: 8px; font-size: .85rem; }
+        }
+    </style>
+<style>
+        /* لافتة 468×60 بحجمها الأصلي، ولا تظهر على الهواتف */
+        .banner-468 { display: flex; justify-content: center; margin: 10px 0; }
+        @media (max-width: 499px) { .banner-468 { display: none; } }
+    </style>
 </head>
 <body>
-
-<!-- شريط الأخبار (يُملأ من جدول news) -->
-<div class="news-ticker" id="news-ticker" hidden aria-label="الأخبار">
-  <div class="news-track" id="news-track"></div>
-</div>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="logo" href="/"><span class="logo-mark"><i class="fa-solid fa-crown"></i></span> دوري العباقرة</a>
-    <nav class="topnav" id="main-nav">
-      <a href="/" class="active" id="nav-home"><i class="fa-solid fa-house"></i> <span>الرئيسية</span></a>
-      <a href="/leaderboard" id="nav-lb"><i class="fa-solid fa-ranking-star"></i> <span>المتصدرون</span></a>
-      <a href="/store" id="nav-store"><i class="fa-solid fa-store"></i> <span>المتجر</span></a>
-      <div class="coin-pill" id="nav-coin-pill"><img src="/coin.png" alt="" onerror="this.outerHTML='🪙'"><span id="nav-coin-count">0</span></div>
-      <a href="/myaccount" id="nav-profile" style="display:none"><i class="fa-solid fa-user"></i> <span>حسابي</span></a>
-      <button type="button" class="nav-msg-btn" id="nav-msg-btn" onclick="toggleMsgPanel(event)" title="الرسائل والردود" aria-label="الرسائل والردود">
-        <i class="fa-solid fa-message"></i><span class="nav-msg-dot" id="nav-msg-dot"></span>
-      </button>
-    </nav>
-    <div class="msg-panel" id="msg-panel">
-      <div id="my-replies-list" class="msg-panel-list"></div>
-    </div>
-  </div>
-</header>
-
-<main class="shell">
-
-  <section class="hero-new" id="hero-new">
-    <div class="hero-copy">
-      <span class="eyebrow"><i class="fa-solid fa-bolt"></i> منافسة لحظية</span>
-      <h1 class="display">تحدَّ العالم<br><em>وأثبت أنك عبقري</em></h1>
-      <p>مباريات أسئلة مباشرة أمام لاعبين حقيقيين. اجمع نقاط الصدارة، اشترِ أصدقاء مساعدين، وتسلّق لوحة المتصدرين.</p>
-    </div>
-    <div class="hero-orbit" aria-hidden="true">
-      <div class="orb o1"><i class="fa-solid fa-brain"></i></div>
-      <div class="orb o2"><i class="fa-solid fa-trophy"></i></div>
-      <div class="orb o3"><i class="fa-solid fa-bolt"></i></div>
-      <div class="orb-core"><i class="fa-solid fa-crown"></i></div>
-    </div>
-  </section>
-
-  <!-- AUTH SECTION -->
-    <div id="auth-section">
-      <div class="section" style="max-width:420px;margin:0 auto">
-        <div class="card" id="auth-card">
-          <div class="card-header">
-            <div class="icon-wrap"><i class="fa-solid fa-user"></i></div>
-            <h2>التسجيل</h2>
-          </div>
-          <button class="btn-google" onclick="doOAuthLogin('google')">
-            <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/><path fill="none" d="M0 0h48v48H0z"/></svg>
-            المتابعة عبر Google
-          </button>
-          <button class="btn-google" onclick="doOAuthLogin('github')">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-            المتابعة عبر GitHub
-          </button>
-          <button class="btn-google" onclick="doOAuthLogin('discord')">
-            <svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-            المتابعة عبر Discord
-          </button>
-          <div class="divider-or">أو</div>
-
-          <!-- الدخول برمز التحقق (للحسابات المسجّلة فقط) -->
-          <div id="otp-step-email">
-            <div class="form-group">
-              <label for="otp-email">البريد الإلكتروني</label>
-              <input type="email" id="otp-email" placeholder="example@email.com" autocomplete="email" dir="ltr">
+    <!-- شريط التنقل -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>TOFAS Practice Test</h1>
+                <p>اختبار توفاس التجريبي</p>
             </div>
-            <div class="turnstile-wrap">
-              <div class="cf-turnstile" id="turnstile-otp" data-sitekey="0x4AAAAAADK6Tr3X-qqQ8q3B" data-theme="light" data-language="ar"></div>
-            </div>
-            <button class="btn btn-primary" id="otp-send-btn" onclick="sendEmailOtp()">
-              <i class="fa-solid fa-paper-plane" style="margin-left:6px"></i> إرسال رمز التحقق
-            </button>
-          </div>
-
-          <div id="otp-step-code" style="display:none">
-            <p style="font-size:13px;color:var(--ink3);text-align:center;margin-bottom:10px">أدخل رمز التحقق المرسل إلى <b id="otp-sent-to" dir="ltr"></b></p>
-            <div class="form-group">
-              <label for="otp-code">رمز التحقق</label>
-              <input type="text" id="otp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" dir="ltr" style="text-align:center;letter-spacing:6px">
-            </div>
-            <button class="btn btn-primary" id="otp-verify-btn" onclick="verifyEmailOtp()">
-              <i class="fa-solid fa-check" style="margin-left:6px"></i> تأكيد الرمز
-            </button>
-            <button type="button" class="btn-google" style="margin-top:8px" onclick="showOtpStep('email')">رجوع</button>
-          </div>
-
-          <div id="auth-msg"></div>
+            <nav class="nav">
+                <a href="#" id="start-test-btn">الاختبار</a>
+                <a href="#about">عن الاختبار</a>
+                <a href="terms.html" target="_blank">شروط الاستخدام</a>
+            </nav>
         </div>
-      </div>
-    </div>
+    </header>
 
-    
-
-  <!-- DASHBOARD -->
-    <div id="dashboard-section" style="display:none">
-      <div class="section" style="padding-top:32px">
-
-        <!-- TWO-COLUMN LAYOUT -->
-        <div class="dashboard-layout">
-
-          <!-- ── MAIN COLUMN ── -->
-          <div class="dashboard-main">
-
-            <div class="user-banner">
-              <div class="avatar" id="dash-avatar"></div>
-              <div class="user-info">
-                <h3 id="dash-name"></h3>
-                <p id="dash-email"></p>
-              </div>
-              <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
-                <div class="pts-chip">
-                  <i class="fa-solid fa-ranking-star"></i>
-                  <span id="dash-points">0</span> صدارة
-                </div>
-                <div class="coin-chip" id="dash-coin-chip">
-                  <img src="/coin.png" onerror="this.outerHTML='🪙'">
-                  <span id="dash-coins">0</span> coin
-                </div>
-              </div>
-            </div>
-
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div class="num" id="stat-pts">0</div>
-                <div class="lbl"><i class="fa-solid fa-ranking-star" style="font-size:10px;color:var(--blue);margin-left:3px"></i> نقاط الصدارة</div>
-              </div>
-              <div class="stat-card">
-                <div class="num" id="stat-rank">#-</div>
-                <div class="lbl"><i class="fa-solid fa-ranking-star" style="font-size:10px;color:var(--blue);margin-left:3px"></i> ترتيبك</div>
-              </div>
-              <div class="stat-card">
-                <div class="num"><i class="fa-solid fa-earth-africa" style="font-size:22px;color:var(--ink3)"></i></div>
-                <div class="lbl" id="stat-country"></div>
-              </div>
-            </div>
-
-            <div class="play-section">
-
-              <!-- عنصر التحميل فوق الزر -->
-              <div class="searching-anim" id="searching-anim">
-                <div class="search-ring"></div>
-                <div class="search-timer-text" id="search-text">جاري البحث عن خصم...</div>
-                <div class="search-countdown">
-                  <span id="search-countdown-num">60</span> ثانية متبقية
-                  <div class="bar"><div class="bar-fill" id="search-bar-fill" style="width:100%"></div></div>
-                </div>
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center">
-                  <button class="btn-stop-search" id="cancel-btn" onclick="cancelSearch()" style="display:none">
-                    <i class="fa-solid fa-xmark"></i> إيقاف البحث
-                  </button>
-                  <button class="btn-stop-search" id="offline-mode-btn" onclick="startOfflineMatch()" style="display:none;background:rgba(29,131,72,0.08);border-color:rgba(29,131,72,0.3);color:var(--green)">
-                    <i class="fa-solid fa-person-running"></i> العب منفرداً
-                  </button>
-                </div>
-              </div>
-
-              <!-- زر العب مباراة الكبير -->
-              <div style="text-align:center;margin-bottom:8px">
-                <button class="btn-play-big" id="play-btn" onclick="startSearch()">
-                  <div class="play-btn-inner-top">
-                    <i class="fa-solid fa-gamepad" style="font-size:22px;margin-left:10px"></i>
-                    <span style="font-size:21px;font-weight:800;letter-spacing:-0.5px">العب مباراة</span>
-                  </div>
-                  <div class="play-btn-stats" id="live-stats-row">
-                    <div class="play-stat-item" id="searching-pill">
-                      <span class="pulse-dot green-dot" id="searching-dot"></span>
-                      <span id="searching-count">0</span> لاعب متصل
+    <!-- الشاشة الرئيسية -->
+    <main class="main-content">
+        <section class="hero" id="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>اختبار توفاس التجريبي في جافا سكريبت</h2>
+                        <p class="subtitle">للصف الأول الثانوي - 20 سؤال اختياري</p>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-laptop-code"></i>
+                                <p>20 سؤال اختيار من متعدد</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-clock"></i>
+                                <p>30 دقيقة وقت الاختبار</p>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-award"></i>
+                                <p>شهادة عند تحقيق 80% أو أكثر</p>
+                            </div>
+                        </div>
+                        <div class="produced-by">
+                            <p>من إنتاج <span>eleccell software co</span></p>
+                        </div>
                     </div>
-                    <div class="play-stat-divider"></div>
-                    <div class="play-stat-item" id="matches-pill">
-                      <span class="pulse-dot green-dot" id="matches-dot"></span>
-                      <span id="matches-count">0</span> مباراة نشطة
+                    <div class="hero-action">
+                        <button class="btn btn-primary shake" id="start-btn">
+                            <span class="btn-text">ابدأ الاختبار</span>
+                            <span class="btn-en">Start</span>
+                            <i class="fas fa-play-circle"></i>
+                        </button>
+                        <div class="stats">
+                            <div class="stat">
+                                <span class="stat-number">20</span>
+                                <span class="stat-label">سؤال</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">60%</span>
+                                <span class="stat-label">نسبة النجاح</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">30</span>
+                                <span class="stat-label">دقيقة للاختبار</span>
+                            </div>
+                        </div>
                     </div>
-                  </div>
-                </button>
-              </div>
-
-              <p class="play-subtitle">تحدّى الأسئلة مع أناس حقيقيين</p>
-
-              <!-- Share Button -->
-              <div style="text-align:center">
-                <button class="btn-share" onclick="shareWebsite()">
-                  <i class="fa-solid fa-share-nodes"></i> شارك الموقع ليزداد عدد اللاعبين
-                </button>
-              </div>
-
-              <!-- Offline Games -->
-              <div class="offline-games-grid">
-                <a href="/kanji-memory" class="offline-game-btn offline-game-kanji">
-                  <video class="offline-game-video" src="/backgrounds/kanji.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-                  <div class="offline-game-overlay"></div>
-                  <div class="offline-game-content">
-                    <div class="offline-game-title">ذاكرة الكانجي</div>
-                    <div class="offline-game-sub">تحدّ الذاكرة</div>
-                    <span class="offline-badge offline-badge-white"><i class="fa-solid fa-wifi-slash" style="font-size:9px"></i> بدون إنترنت</span>
-                  </div>
-                </a>
-                <a href="/sudoku" class="offline-game-btn offline-game-sudoku">
-                  <video class="offline-game-video" src="/backgrounds/soduko.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-                  <div class="offline-game-overlay"></div>
-                  <div class="offline-game-content">
-                    <div class="offline-game-title">السودوكو</div>
-                    <div class="offline-game-sub">ألعاب العباقرة</div>
-                    <span class="offline-badge offline-badge-white"><i class="fa-solid fa-wifi-slash" style="font-size:9px"></i> بدون إنترنت</span>
-                  </div>
-                </a>
-                <a href="/xo" class="offline-game-btn offline-game-xo" style="grid-column: 1 / -1;">
-                  <video class="offline-game-video" src="/backgrounds/xo.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-                  <div class="offline-game-overlay"></div>
-                  <div class="offline-game-content">
-                    <div class="offline-game-title">تك تاك تو - XO</div>
-                    <div class="offline-game-sub">تحدّ أصدقاءك في لعبة Tic Tac Toe</div>
-                    <span class="offline-badge offline-badge-white"><i class="fa-solid fa-users" style="font-size:9px"></i> متعدد اللاعبين</span>
-                  </div>
-                </a>
-                <a href="/chess/chess" class="offline-game-btn offline-game-chess" style="grid-column: 1 / -1;">
-                  <video class="offline-game-video" src="/backgrounds/chess.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-                  <div class="offline-game-overlay"></div>
-                  <div class="offline-game-content">
-                    <div class="offline-game-title">الشطرنج أونلاين</div>
-                    <div class="offline-game-sub">العب ضد لاعب حقيقي واجمع نقاط الصدارة</div>
-                    <span class="offline-badge offline-badge-white"><i class="fa-solid fa-users" style="font-size:9px"></i> متعدد اللاعبين</span>
-                  </div>
-                </a>
-                <a href="/calendar" class="daily-checkin-card" id="daily-checkin-card">
-                  <span class="dc-flame" aria-hidden="true"><i class="fa-solid fa-fire"></i></span>
-                  <span class="dc-text">
-                    <span class="dc-title">التسجيل اليومي</span>
-                    <span class="dc-sub">سجّل حضورك كل يوم واحصل على مكافآت وصناديق مفاجآت</span>
-                  </span>
-                  <span class="dc-chip" id="dc-chip"><i class="fa-solid fa-gift"></i> سجّل الآن</span>
-                </a>
-              </div>
-
-              <div id="search-msg" style="text-align:center;margin-top:10px"></div>
+                </div>
             </div>
+        </section>
 
-          </div><!-- end dashboard-main -->
-
-          <!-- ── SIDEBAR: LEADERBOARD ── -->
-          <div class="dashboard-sidebar">
-            <div class="side-lb-card">
-
-              <!-- Daily Tasks Panel -->
-              <div class="daily-tasks-panel">
-                <div class="daily-tasks-head">
-                  <div class="daily-tasks-title">
-                    <i class="fa-solid fa-list-check" style="color:var(--blue)"></i>
-                    المهام اليومية
-                  </div>
-                  <button class="daily-gift-btn" id="daily-gift-btn" onclick="openDailyGiftModal()" title="أكمل جميع المهام أولاً">
-                    🎁
-                  </button>
+        <!-- إعلان بانر عرض كامل -->
+        <div class="banner-468">
+        <script type="text/javascript">
+            if (window.matchMedia('(min-width: 500px)').matches) {
+                window.atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+                document.write('<script type="text/javascript" src="https://dcengg.org/22/80991848e8484556412a1666bd8d164f" data-cfasync="false"><\/script>');
+            }
+        </script>
+        </div>
+        <!-- معلومات عن الاختبار -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2 class="section-title">عن اختبار توفاس التجريبي</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>هذا الاختبار التجريبي مصمم لمساعدة طلاب الصف الأول الثانوي على التحضير لامتحان توفاس في مادة جافا سكريبت. يحتوي الاختبار على 20 سؤال اختيار من متعدد.</p>
+                        <p>لديك 30 دقيقة للإجابة على جميع الأسئلة. نسبة النجاح هي 60%، وعند تحقيق 80% أو أكثر تحصل على شهادة توفاس.</p>
+                        <div class="warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p><strong>ملاحظة:</strong> هذا الموقع ليس رسميًا ولا نضمن أن يكون الامتحان بنفس المواصفات. الموقع مصمم لمساعدة الطلاب على تقييم مستواهم.</p>
+                        </div>
+                    </div>
+                    <div class="topics">
+                        <h3>موضوعات الاختبار:</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> مقدمة في جافاسكربت ودورها في تطوير الويب</li>
+                            <li><i class="fas fa-check-circle"></i> المتغيرات (Variables) وأنواع البيانات</li>
+                            <li><i class="fas fa-check-circle"></i> العبارات الشرطية (Conditional Statements)</li>
+                            <li><i class="fas fa-check-circle"></i> الحلقات التكرارية (Loops)</li>
+                            <li><i class="fas fa-check-circle"></i> الدوال (Functions) وتنظيم الشيفرة</li>
+                            <li><i class="fas fa-check-circle"></i> التفاعل مع صفحة الويب (DOM)</li>
+                            <li><i class="fas fa-check-circle"></i> المصفوفات (Arrays) والكائنات (Objects)</li>
+                        </ul>
+                    </div>
                 </div>
-                <div id="daily-tasks-container">
-                  <!-- تُعبأ بـ JS -->
-                </div>
-              </div>
-
-              <div class="side-lb-head">
-                <div class="side-lb-title">
-                  <i class="fa-solid fa-ranking-star"></i>
-                  لوحة الصدارة
-                </div>
-              </div>
-
-              <div class="side-lb-body" id="side-lb-list">
-                <div style="text-align:center;color:var(--ink3);padding:24px;font-size:13px">جاري التحميل...</div>
-              </div>
-
-              <div class="side-lb-footer">
-                <a href="/leaderboard" class="btn-view-more">
-                  <i class="fa-solid fa-arrow-left"></i> عرض المزيد
-                </a>
-              </div>
             </div>
-          </div><!-- end sidebar -->
+        </section>
 
-        </div><!-- end dashboard-layout -->
-      </div>
-    </div>
-  
+        <!-- إعلان بانر عرض كامل -->
+        <div class="banner-468">
+        <script type="text/javascript">
+            if (window.matchMedia('(min-width: 500px)').matches) {
+                window.atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+                document.write('<script type="text/javascript" src="https://dcengg.org/22/80991848e8484556412a1666bd8d164f" data-cfasync="false"><\/script>');
+            }
+        </script>
+        </div>
+        <!-- شاشة الاختبار (ستظهر بعد النقر على ابدأ الاختبار) -->
+        <section class="test-section hidden" id="test-section">
+            <div class="container">
+                <div class="test-header">
+                    <div class="test-info">
+                        <h2>اختبار توفاس التجريبي</h2>
+                        <div class="test-duration">
+                            <i class="fas fa-clock"></i>
+                            <span>الوقت المتبقي: <span id="timer">30:00</span></span>
+                        </div>
+                        <div class="progress-info">
+                            <span id="current-question">1</span> من <span id="total-questions">20</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-</main>
+                <div class="test-content">
+                    <!-- السؤال -->
+                    <div class="question-container">
+                        <div class="question-header">
+                            <span class="question-type" id="question-type">اختياري</span>
+                            <span class="question-number">السؤال <span id="question-num">1</span></span>
+                        </div>
+                        <div class="question-text" id="question-text">
+                            <!-- سيتم إضافة نص السؤال هنا -->
+                        </div>
+                        
+                        <!-- خيارات الإجابة للأسئلة الاختيارية -->
+                        <div class="options-container" id="options-container">
+                            <!-- سيتم إضافة خيارات الإجابة هنا -->
+                        </div>
+                    </div>
 
-<!-- DAILY SKILL GAMES -->
-<section class="week-games" id="week-games" aria-label="ألعاب المهارة اليومية">
-  <h2><i class="fa-solid fa-dice"></i> ألعاب المهارة اليومية</h2>
-  <div class="wg-card" id="wg-card">
-    <canvas class="wg-sim" id="wg-sim" aria-hidden="true"></canvas>
-    <div class="wg-timer" role="timer"><span id="wg-timer-label"></span><div class="wg-clock" id="wg-timer"></div></div>
-    <button type="button" class="wg-arrow wg-left" id="wg-left" aria-label="اليوم التالي">&#x3C;</button>
-    <button type="button" class="wg-arrow wg-right" id="wg-right" aria-label="اليوم السابق">&#x3E;</button>
-    <div class="wg-info">
-      <h3 id="wg-title"></h3>
-      <p id="wg-sub"></p>
-      <button type="button" class="wg-play" id="wg-play"></button>
-      <p class="wg-msg" id="wg-msg" role="status"></p>
-    </div>
-  </div>
-</section>
+                    <!-- أزرار التنقل بين الأسئلة -->
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" id="prev-btn">
+                            <i class="fas fa-arrow-right"></i> السابق
+                        </button>
+                        <button class="btn btn-secondary" id="next-btn">
+                            التالي <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <button class="btn btn-primary hidden" id="submit-test">
+                            إنهاء الاختبار <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<!-- GIFTS SECTION (outside container, full width divider + section) -->
-<div style="max-width:1100px;margin:0 auto;padding:0 24px">
-  <div class="gifts-section">
-    <div class="gifts-header">
-      <h2><i class="fa-solid fa-gift" style="color:var(--blue);margin-left:8px"></i> هدايا واربح نقاط صدارة</h2>
-      <p>أكمل المهام التالية واحصل على نقاط صدارة مجانية</p>
-    </div>
-    <div class="gifts-grid">
+        <!-- شاشة النتائج -->
+        <section class="results-section hidden" id="results-section">
+            <div class="container">
+                <div class="results-content">
+                    <div class="results-header">
+                        <h2>نتيجة اختبار توفاس التجريبي</h2>
+                        <div class="score-circle">
+                            <div class="circle">
+                                <span id="score-percentage">0%</span>
+                            </div>
+                            <p>نسبة النجاح</p>
+                        </div>
+                    </div>
+                    
+                    <div class="results-details">
+                        <div class="result-item correct">
+                            <span class="result-label">الإجابات الصحيحة:</span>
+                            <span class="result-value" id="correct-answers">0</span>
+                        </div>
+                        <div class="result-item wrong">
+                            <span class="result-label">الإجابات الخاطئة:</span>
+                            <span class="result-value" id="wrong-answers">0</span>
+                        </div>
+                        <div class="result-item total">
+                            <span class="result-label">إجمالي الأسئلة:</span>
+                            <span class="result-value" id="total-answered">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-message" id="result-message">
+                        <!-- رسالة النتيجة ستظهر هنا -->
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="view-mistakes">
+                            <i class="fas fa-search"></i> عرض الأخطاء مع الإجابات الصحيحة
+                        </button>
+                        <button class="btn btn-secondary" id="retry-test">
+                            <i class="fas fa-redo"></i> إعادة الاختبار
+                        </button>
+                        <button class="btn btn-tertiary" id="back-to-home">
+                            <i class="fas fa-home"></i> العودة للرئيسية
+                        </button>
+                    </div>
+                    
+                    <!-- شهادة النجاح -->
+                    <div class="certificate hidden" id="certificate">
+                        <div class="certificate-content">
+                            <div class="certificate-header">
+                                <h3>شهادة إتمام اختبار توفاس</h3>
+                                <div class="certificate-logo">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                            </div>
+                            <div class="certificate-body">
+                                <p>تهانينا! لقد حصلت على نسبة <span id="certificate-score">80%</span> في اختبار توفاس التجريبي.</p>
+                                <p>شهادة تقديرية للتحفيز، وليست وثيقة رسمية ولا تضمن النجاح في الامتحان الحقيقي.</p>
+                                <p class="certificate-date">تاريخ الإنجاز: <span id="cert-date"></span></p>
+                            </div>
+                            <div class="certificate-footer">
+                                <p>موقع اختبار توفاس التجريبي</p>
+                                <p>من إنتاج eleccell software co</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-      <!-- هدية 1: مشاهدة إعلان -->
-      <div class="gift-card" onclick="openAdModal()">
-        <div class="gift-icon"><i class="fa-solid fa-play-circle"></i></div>
-        <div class="gift-title">شاهد إعلاناً واربح</div>
-        <div class="gift-pts"><i class="fa-solid fa-ranking-star" style="font-size:10px;margin-left:3px"></i> +1 نقطة صدارة</div>
-        <span class="gift-badge"><i class="fa-solid fa-bolt" style="font-size:9px;margin-left:3px"></i> سريع وسهل</span>
-      </div>
+        <!-- قسم عرض الأخطاء -->
+        <section class="mistakes-section hidden" id="mistakes-section">
+            <div class="container">
+                <div class="mistakes-header">
+                    <h2>الأخطاء والإجابات الصحيحة</h2>
+                    <p>راجع أخطاءك وتعلم من الإجابات الصحيحة</p>
+                </div>
+                
+                <div class="mistakes-container" id="mistakes-container">
+                    <!-- سيتم عرض الأخطاء هنا -->
+                </div>
+                
+                <div class="mistakes-actions">
+                    <button class="btn btn-secondary" id="back-to-results">
+                        <i class="fas fa-arrow-right"></i> العودة للنتائج
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
 
-      <!-- هدية 2: شارك على واتساب -->
-      <div class="gift-card" onclick="openWhatsappModal()">
-        <div class="gift-icon"><i class="fa-brands fa-whatsapp" style="color:#25d366"></i></div>
-        <div class="gift-title">شارك لـ 5 أصدقاء على واتساب</div>
-        <div class="gift-pts"><i class="fa-solid fa-ranking-star" style="font-size:10px;margin-left:3px"></i> +5 نقاط صدارة</div>
-        <span class="gift-badge"><i class="fa-solid fa-users" style="font-size:9px;margin-left:3px"></i> مشاركة جماعية</span>
-      </div>
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <h3>روابط مفيدة</h3>
+                    <div class="platform-links">
+                        <a href="baccalaurate2-exam-mock.html" class="platform-link qureo"><i class="fas fa-code"></i><span>اختبار تانية بكالوريا</span></a>
+                        <a href="result.html" class="platform-link mobarmej"><i class="fas fa-poll"></i><span>معرفة نتيجة توفاس</span></a>
+                        <a href="when-tofas-result-2026.html" class="platform-link mobarmej"><i class="fas fa-calendar-days"></i><span>موعد ظهور النتيجة</span></a>
+                        <a href="financial-literacy-platform.html" class="platform-link mobarmej"><i class="fas fa-coins"></i><span>منصة الثقافة المالية</span></a>
+                        <a href="terms.html" class="platform-link qureo"><i class="fas fa-file-contract"></i><span>شروط الاستخدام</span></a>
+                        <a href="https://me-portal.qureo.education/login" target="_blank" rel="noopener" class="platform-link qureo"><i class="fas fa-graduation-cap"></i><span>منصة Qureo التعليمية</span></a>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <h3>TOFAS Practice Test</h3>
+                        <p>اختبار توفاس التجريبي للصف الأول الثانوي</p>
+                    </div>
+                    <p class="copyright">© 2026 جميع الحقوق محفوظة لـ eleccell software co — منذ عام 2023</p>
+                    <p class="disclaimer">هذا الموقع ليس رسميًا ولا نضمن أن يكون الامتحان بنفس المواصفات. الموقع للهدف معرفة مستواك.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
 
-      <!-- هدية 3: الأسطورة -->
-      <div class="gift-card legend-card" onclick="openLegendModal()">
-        <span class="legend-badge"><i class="fa-solid fa-fire" style="font-size:9px;margin-left:3px"></i> أسطورة</span>
-        <div class="gift-icon"><i class="fa-solid fa-crown"></i></div>
-        <div class="gift-title">شارك الموقع على قناتك</div>
-        <div class="gift-pts"><i class="fa-solid fa-ranking-star" style="font-size:10px;margin-left:3px"></i> 50 ~ 450 نقطة</div>
-        <span class="gift-badge" style="background:var(--gold-bg);color:var(--gold)"><i class="fa-solid fa-star" style="font-size:9px;margin-left:3px"></i> حسب عدد المتابعين</span>
-      </div>
+    <!-- JavaScript الكامل -->
+    <script>
+        // بيانات الأسئلة - 20 سؤال اختياري في جافا سكريبت
+        const questionsBank = [
+            {
+                id: 1,
+                type: 'mcq',
+                question: 'ما هي اللغة التي تضيف التفاعل لصفحات الويب؟',
+                options: ['HTML', 'CSS', 'JavaScript', 'Python'],
+                correctAnswer: 2
+            },
+            {
+                id: 2,
+                type: 'mcq',
+                question: 'أي من التالي يستخدم لتخزين قيمة في جافا سكريبت؟',
+                options: ['variable', 'function', 'loop', 'condition'],
+                correctAnswer: 0
+            },
+            {
+                id: 3,
+                type: 'mcq',
+                question: 'ما هي القيمة المنطقية التي تعني "صحيح"؟',
+                options: ['true', 'false', 'null', 'undefined'],
+                correctAnswer: 0
+            },
+            {
+                id: 4,
+                type: 'mcq',
+                question: 'ما هي دالة الطباعة في جافا سكريبت لعرض النص في وحدة التحكم؟',
+                options: ['print()', 'console.log()', 'write()', 'display()'],
+                correctAnswer: 1
+            },
+            {
+                id: 5,
+                type: 'mcq',
+                question: 'أي من العوامل التالية يستخدم للمقارنة بين قيمتين؟',
+                options: ['=', '==', ':=', '->'],
+                correctAnswer: 1
+            },
+            {
+                id: 6,
+                type: 'mcq',
+                question: 'ما نوع البيانات الذي يمثل سلسلة نصية؟',
+                options: ['Number', 'String', 'Boolean', 'Array'],
+                correctAnswer: 1
+            },
+            {
+                id: 7,
+                type: 'mcq',
+                question: 'كيف تعلن عن دالة في جافا سكريبت؟',
+                options: ['function myFunction()', 'def myFunction()', 'func myFunction()', 'method myFunction()'],
+                correctAnswer: 0
+            },
+            {
+                id: 8,
+                type: 'mcq',
+                question: 'ما هي البنية التي تسمح بتنفيذ كود بناءً على شرط؟',
+                options: ['Loop', 'Function', 'Variable', 'Conditional statement'],
+                correctAnswer: 3
+            },
+            {
+                id: 9,
+                type: 'mcq',
+                question: 'أي من التالي يمثل حلقة تكرارية؟',
+                options: ['if', 'else', 'for', 'switch'],
+                correctAnswer: 2
+            },
+            {
+                id: 10,
+                type: 'mcq',
+                question: 'ما هي الطريقة المستخدمة لإضافة عنصر إلى نهاية مصفوفة؟',
+                options: ['push()', 'pop()', 'shift()', 'unshift()'],
+                correctAnswer: 0
+            },
+            {
+                id: 11,
+                type: 'mcq',
+                question: 'ما هي الطريقة المستخدمة للوصول إلى عنصر HTML من خلال جافا سكريبت؟',
+                options: ['getElementById()', 'findElement()', 'selectElement()', 'accessElement()'],
+                correctAnswer: 0
+            },
+            {
+                id: 12,
+                type: 'mcq',
+                question: 'ما هو النموذج الذي يمثل هيكل صفحة الويب في جافا سكريبت؟',
+                options: ['BOM', 'DOM', 'COM', 'ROM'],
+                correctAnswer: 1
+            },
+            {
+                id: 13,
+                type: 'mcq',
+                question: 'أي من التالي يستخدم لتعليق سطر واحد في جافا سكريبت؟',
+                options: ['//', '/* */', '<!-- -->', '#'],
+                correctAnswer: 0
+            },
+            {
+                id: 14,
+                type: 'mcq',
+                question: 'ما هي الطريقة المستخدمة لتحويل سلسلة نصية إلى عدد؟',
+                options: ['toString()', 'parseInt()', 'toNumber()', 'convert()'],
+                correctAnswer: 1
+            },
+            {
+                id: 15,
+                type: 'mcq',
+                question: 'ما هي القيمة التي تعيدها دالة لا تحتوي على return؟',
+                options: ['null', '0', 'undefined', 'false'],
+                correctAnswer: 2
+            },
+            {
+                id: 16,
+                type: 'mcq',
+                question: 'ما هو الكود الصحيح لإنشاء متغير باسم "age" وقيمته 20؟',
+                options: ['var age = 20;', 'let age = 20;', 'const age = 20;', 'جميع ما سبق'],
+                correctAnswer: 3
+            },
+            {
+                id: 17,
+                type: 'mcq',
+                question: 'كيف تكتب تعليقًا من سطر واحد في JavaScript؟',
+                options: ['/* تعليق */', '// تعليق', '<!-- تعليق -->', '# تعليق'],
+                correctAnswer: 1
+            },
+            {
+                id: 18,
+                type: 'mcq',
+                question: 'ما هو الناتج من هذا الكود: console.log(2 + "2")؟',
+                options: ['4', '22', 'undefined', 'خطأ'],
+                correctAnswer: 1
+            },
+            {
+                id: 19,
+                type: 'mcq',
+                question: 'كيف تختبر إذا كان المتغير x يساوي 10؟',
+                options: ['if (x = 10)', 'if (x == 10)', 'if (x === 10)', 'الخياران 2 و 3'],
+                correctAnswer: 3
+            },
+            {
+                id: 20,
+                type: 'mcq',
+                question: 'ما هي الدالة التي تستخدم لإيقاف تنفيذ كود لوقت معين؟',
+                options: ['wait()', 'sleep()', 'setTimeout()', 'pause()'],
+                correctAnswer: 2
+            }
+        ];
 
-    </div>
-  </div>
-</div>
+        // حالة التطبيق
+        let currentTest = {
+            questions: [],
+            currentQuestionIndex: 0,
+            answers: [],
+            startTime: null,
+            timerInterval: null,
+            timeLeft: 30 * 60 // 30 دقيقة (نصف ساعة)
+        };
 
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('تم تحميل الصفحة، جاري تهيئة التطبيق...');
+            
+            // تهيئة تاريخ الشهادة
+            const certDate = document.getElementById('cert-date');
+            if (certDate) {
+                const now = new Date();
+                certDate.textContent = now.toLocaleDateString('ar-EG');
+            }
+            
+            // إعداد مستمعي الأحداث
+            setupEventListeners();
+            
+            // بعد إعادة التحميل لبدء الاختبار: بدون بوبندر
+            if (location.hash === START_HASH) {
+                history.replaceState(null, '', location.pathname + location.search);
+                doStartTest();
+            } else {
+                enablePopunder();
+            }
+            
+            console.log('تم تهيئة التطبيق بنجاح');
+        });
 
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // زر ابدأ الاختبار الرئيسي
+            const startBtn = document.getElementById('start-btn');
+            if (startBtn) {
+                startBtn.addEventListener('click', startTest);
+                console.log('تم إعداد مستمع حدث لزر ابدأ الاختبار');
+            }
+            
+            // زر الاختبار في شريط التنقل
+            const startTestBtn = document.getElementById('start-test-btn');
+            if (startTestBtn) {
+                startTestBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    startTest();
+                });
+                console.log('تم إعداد مستمع حدث لزر الاختبار في الشريط');
+            }
+            
+            // أزرار التنقل
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', goToPreviousQuestion);
+            }
+            
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn) {
+                nextBtn.addEventListener('click', goToNextQuestion);
+            }
+            
+            const submitTestBtn = document.getElementById('submit-test');
+            if (submitTestBtn) {
+                submitTestBtn.addEventListener('click', submitTest);
+            }
+            
+            // أزرار النتائج
+            const viewMistakesBtn = document.getElementById('view-mistakes');
+            if (viewMistakesBtn) {
+                viewMistakesBtn.addEventListener('click', viewMistakes);
+            }
+            
+            const retryTestBtn = document.getElementById('retry-test');
+            if (retryTestBtn) {
+                retryTestBtn.addEventListener('click', retryTest);
+            }
+            
+            const backToHomeBtn = document.getElementById('back-to-home');
+            if (backToHomeBtn) {
+                backToHomeBtn.addEventListener('click', backToHome);
+            }
+            
+            const backToResultsBtn = document.getElementById('back-to-results');
+            if (backToResultsBtn) {
+                backToResultsBtn.addEventListener('click', backToResults);
+            }
+            
+            console.log('تم إعداد جميع مستمعي الأحداث');
+        }
 
-<!-- MODAL: إعلان -->
-<div class="modal-overlay" id="modal-ad">
-  <div class="modal-box">
-    <div class="modal-close" onclick="document.getElementById('modal-ad').classList.remove('show')">
-      <i class="fa-solid fa-xmark"></i>
-    </div>
-    <div class="modal-icon"><i class="fa-solid fa-tv"></i></div>
-    <div class="modal-title">تمت إضافة نقطة صدارة!</div>
-    <div class="modal-steps">
-      <div class="modal-step">
-        <span class="step-num" style="background:var(--green)"><i class="fa-solid fa-check" style="font-size:10px"></i></span>
-        <span>تم فتح صفحة الإعلان في تبويب جديد</span>
-      </div>
-      <div class="modal-step">
-        <span class="step-num" style="background:var(--green)"><i class="fa-solid fa-check" style="font-size:10px"></i></span>
-        <span>تمت إضافة نقطة صدارة لحسابك</span>
-      </div>
-      <div class="modal-step">
-        <span class="step-num">٣</span>
-        <span>شاهد الإعلان ثم ارجع للموقع للاستمتاع بنقاطك</span>
-      </div>
-    </div>
-    <button class="btn-watch-ad" onclick="document.getElementById('modal-ad').classList.remove('show')" style="background:var(--blue)">
-      <i class="fa-solid fa-check"></i> حسناً، شكراً!
-    </button>
-  </div>
-</div>
+        // ===== نظام إدارة البوب أندر =====
+        // يعمل من أول فتح الموقع، ولا يُحمَّل أبداً أثناء الاختبار.
+        // حذف عنصر السكريبت لا يوقف الإعلان بعد تشغيله، لذلك تُعاد
+        // تهيئة الصفحة بدونه عند بدء الاختبار.
+        const START_HASH = '#start-test';
+        let popunderLoaded = false;
+        let restarting = false;
 
-<!-- MODAL: واتساب -->
-<div class="modal-overlay" id="modal-whatsapp">
-  <div class="modal-box">
-    <div class="modal-close" onclick="document.getElementById('modal-whatsapp').classList.remove('show')">
-      <i class="fa-solid fa-xmark"></i>
-    </div>
-    <div class="modal-icon"><i class="fa-brands fa-whatsapp" style="color:#25d366"></i></div>
-    <div class="modal-title">شارك لـ 5 أصدقاء واكسب 5 نقاط</div>
-    <div class="modal-body">شارك رابط الموقع مع 5 أصدقاء على واتساب واكسب 5 نقاط صدارة فوراً!</div>
-    <div class="modal-steps">
-      <div class="modal-step">
-        <span class="step-num">١</span>
-        <span>اضغط على زر المشاركة بالأسفل لفتح واتساب</span>
-      </div>
-      <div class="modal-step">
-        <span class="step-num">٢</span>
-        <span>أرسل الرسالة لـ 5 أصدقاء مختلفين على الأقل</span>
-      </div>
-      <div class="modal-step">
-        <span class="step-num">٣</span>
-        <span>ارجع للموقع وستضاف 5 نقاط لرصيدك تلقائياً</span>
-      </div>
-    </div>
-    <button class="btn-watch-ad" style="background:linear-gradient(135deg,#1a9e55,#25d366)" onclick="shareWhatsapp()">
-      <i class="fa-brands fa-whatsapp"></i> شارك على واتساب الآن
-    </button>
-  </div>
-</div>
+        function enablePopunder() {
+            if (popunderLoaded) return;
+            popunderLoaded = true;
+            const script = document.createElement('script');
+            script.setAttribute('data-cfasync', 'false');
+            script.src = 'https://4xfreedom.com/1/94c1fa2518837d43bfb0165cf517ea65';
+            document.body.appendChild(script);
+        }
 
-<!-- MODAL: الأسطورة -->
-<div class="modal-overlay" id="modal-legend">
-  <div class="modal-box">
-    <div class="modal-close" onclick="document.getElementById('modal-legend').classList.remove('show')">
-      <i class="fa-solid fa-xmark"></i>
-    </div>
-    <div class="modal-icon gold"><i class="fa-solid fa-crown"></i></div>
-    <div class="modal-title">هدية الأسطورة</div>
-    <div class="legend-tips">
-      <i class="fa-solid fa-lightbulb"></i>
-      <strong>نصيحة لزيادة هديتك:</strong> كلما كانت قناتك تحتوي على متابعين أكثر، كلما زادت نقاطك. قناة بـ 100 متابع = 50 نقطة، وقناة بـ 10,000 متابع = حتى 450 نقطة!
-    </div>
-    <div class="legend-form-group">
-      <label><i class="fa-solid fa-link" style="margin-left:5px;color:var(--blue)"></i> رابط القناة / المنشور</label>
-      <input type="url" id="legend-channel-url" placeholder="https://youtube.com/c/قناتك أو رابط المنشور">
-    </div>
-    <div style="font-size:12px;color:var(--ink3);margin-bottom:16px;text-align:right">
-      <i class="fa-solid fa-circle-info" style="margin-left:4px;color:var(--blue)"></i>
-      يُقبل أي رابط من: يوتيوب، تيك توك، إنستغرام، فيسبوك، تويتر/X أو أي منصة أخرى. يجب أن تحتوي القناة على 100 متابع على الأقل.
-    </div>
-    <button class="btn-watch-ad" style="background:linear-gradient(135deg,#b5882e,#f0c040)" onclick="submitLegend()">
-      <i class="fa-solid fa-paper-plane"></i> إرسال للمراجعة
-    </button>
-    <div id="legend-msg" style="margin-top:10px;text-align:center;font-size:13px"></div>
-  </div>
-</div>
+        // بدء الاختبار
+        function startTest() {
+            if (!popunderLoaded) {
+                doStartTest();
+                return;
+            }
+            if (restarting) return;
+            restarting = true;
+            // مهلة قصيرة حتى يفتح الإعلان من هذه الضغطة، ثم صفحة نظيفة للاختبار
+            setTimeout(function() {
+                history.replaceState(null, '', START_HASH);
+                location.reload();
+            }, 500);
+        }
 
+        // بدء الاختبار الفعلي
+        function doStartTest() {
+            console.log('بدء الاختبار...');
+            
+            try {
+                // إخفاء الأقسام الأخرى وإظهار قسم الاختبار
+                document.getElementById('hero').classList.add('hidden');
+                document.getElementById('about').classList.add('hidden');
+                document.getElementById('results-section').classList.add('hidden');
+                document.getElementById('mistakes-section').classList.add('hidden');
+                document.getElementById('test-section').classList.remove('hidden');
+                
+                // إزالة الاهتزاز من الزر
+                const startBtn = document.getElementById('start-btn');
+                if (startBtn) {
+                    startBtn.classList.remove('shake');
+                }
+                
+                // إنشاء اختبار عشوائي من 20 سؤال
+                currentTest.questions = [...questionsBank].sort(() => Math.random() - 0.5).slice(0, 20);
+                currentTest.currentQuestionIndex = 0;
+                currentTest.answers = new Array(currentTest.questions.length).fill(null);
+                currentTest.startTime = new Date();
+                currentTest.timeLeft = 30 * 60; // 30 دقيقة
+                
+                console.log(`تم إنشاء اختبار بـ ${currentTest.questions.length} سؤال`);
+                
+                // بدء العداد
+                startTimer();
+                
+                // تحديث عرض السؤال الأول
+                updateQuestionDisplay();
+                
+                // التمرير إلى أعلى الصفحة
+                window.scrollTo(0, 0);
+                
+                console.log('الاختبار بدأ بنجاح!');
+                
+            } catch (error) {
+                console.error('خطأ في بدء الاختبار:', error);
+                alert('عذراً، حدث خطأ في بدء الاختبار. يرجى تحديث الصفحة والمحاولة مرة أخرى.');
+            }
+        }
 
-<footer class="footer site-footer">
-  <div class="site-footer-inner">
-    <nav class="site-footer-links" aria-label="روابط الموقع">
-      <a href="/privacy-policy"><i class="fa-solid fa-shield-halved"></i> سياسة الخصوصية</a>
-      <a href="/aboutus"><i class="fa-solid fa-circle-info"></i> من نحن</a>
-      <a href="app/download.html" id="footer-app-btn" style="background:linear-gradient(#ffd850,#f4a900);color:#1a1200;font-weight:800;padding:8px 18px;border-radius:24px"><i class="fa-brands fa-android"></i> تطبيق الأندرويد</a>
-      <a href="https://t.me/ahmedameenmk" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a>
-    </nav>
-    <div class="site-footer-info">
-      <div class="site-footer-brand"><img src="/icon.png" alt="" width="36" height="36"><span>دوري العباقرة</span></div>
-      <p dir="ltr" class="dev">Copyright © 2026</p>
-      <p>جميع الحقوق محفوظة</p>
-      <p class="dev" dir="ltr">&lt; Developed by = " <a href="https://nafezly.com/service/71680?ref=69f507b3714b4">A.ameen</a> " /&gt;</p>
-    </div>
-  </div>
-</footer>
+        // بدء العداد
+        function startTimer() {
+            // إيقاف العداد السابق إذا كان يعمل
+            if (currentTest.timerInterval) {
+                clearInterval(currentTest.timerInterval);
+            }
+            
+            // تحديث العداد فوراً
+            updateTimerDisplay();
+            
+            // تحديث العداد كل ثانية
+            currentTest.timerInterval = setInterval(() => {
+                currentTest.timeLeft--;
+                
+                if (currentTest.timeLeft <= 0) {
+                    clearInterval(currentTest.timerInterval);
+                    submitTest();
+                    return;
+                }
+                
+                // تحديث عرض العداد
+                updateTimerDisplay();
+                
+            }, 1000);
+        }
 
-<!-- CONTACT FLOATING BUTTON -->
-<div class="contact-fab" id="contact-fab">
-  <div class="contact-fab-popup" id="contact-popup">
-    <div class="contact-tab-bar">
-      <button class="contact-tab active" onclick="switchContactTab('message')" id="ctab-message">
-        <i class="fa-solid fa-envelope"></i> رسالة
-      </button>
-      <button class="contact-tab" onclick="switchContactTab('review')" id="ctab-review">
-        <i class="fa-solid fa-star"></i> تقييم
-      </button>
-      <button class="contact-tab" onclick="switchContactTab('buy')" id="ctab-buy">
-        <i class="fa-solid fa-tag"></i> اشترِ الموقع
-      </button>
-    </div>
+        // تحديث عرض العداد
+        function updateTimerDisplay() {
+            const timerSpan = document.getElementById('timer');
+            if (!timerSpan) return;
+            
+            const minutes = Math.floor(currentTest.timeLeft / 60);
+            const seconds = currentTest.timeLeft % 60;
+            timerSpan.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // تغيير لون العداد عندما يقل الوقت عن 5 دقائق
+            if (currentTest.timeLeft <= 5 * 60) {
+                timerSpan.style.color = '#ea4335';
+                timerSpan.style.fontWeight = 'bold';
+            } else {
+                timerSpan.style.color = '';
+                timerSpan.style.fontWeight = '';
+            }
+        }
 
-    <!-- رسالة -->
-    <div class="contact-panel active" id="cpanel-message">
-      <label>اكتب رسالتك</label>
-      <textarea id="contact-msg-text" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
-      <button class="contact-send-btn" onclick="sendContactMessage()">
-        <i class="fa-solid fa-paper-plane"></i> إرسال الرسالة
-      </button>
-      <div id="contact-msg-result"></div>
-    </div>
+        // تحديث عرض السؤال الحالي
+        function updateQuestionDisplay() {
+            if (!currentTest.questions || currentTest.questions.length === 0) {
+                console.error('لا توجد أسئلة في الاختبار!');
+                return;
+            }
+            
+            const currentQuestion = currentTest.questions[currentTest.currentQuestionIndex];
+            
+            // تحديث المعلومات العامة
+            document.getElementById('question-num').textContent = currentTest.currentQuestionIndex + 1;
+            document.getElementById('current-question').textContent = currentTest.currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = currentTest.questions.length;
+            
+            // تحديث شريط التقدم
+            const progress = ((currentTest.currentQuestionIndex + 1) / currentTest.questions.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+            
+            // تحديث نص السؤال
+            document.getElementById('question-text').textContent = currentQuestion.question;
+            
+            // عرض الخيارات
+            displayOptions(currentQuestion);
+            
+            // تحديث حالة أزرار التنقل
+            document.getElementById('prev-btn').disabled = currentTest.currentQuestionIndex === 0;
+            
+            // إظهار زر إنهاء الاختبار عند آخر سؤال
+            const isLastQuestion = currentTest.currentQuestionIndex === currentTest.questions.length - 1;
+            if (isLastQuestion) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('submit-test').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('submit-test').classList.add('hidden');
+            }
+        }
 
-    <!-- تقييم -->
-    <div class="contact-panel" id="cpanel-review">
-      <label>قيّم تجربتك</label>
-      <div class="star-rating" id="star-rating">
-        <span onclick="setStars(1)" data-v="1">★</span>
-        <span onclick="setStars(2)" data-v="2">★</span>
-        <span onclick="setStars(3)" data-v="3">★</span>
-        <span onclick="setStars(4)" data-v="4">★</span>
-        <span onclick="setStars(5)" data-v="5">★</span>
-      </div>
-      <button class="contact-send-btn" onclick="sendContactReview()">
-        <i class="fa-solid fa-star"></i> إرسال التقييم
-      </button>
-      <div id="contact-review-result"></div>
-    </div>
+        // عرض خيارات السؤال الاختياري
+        function displayOptions(question) {
+            const optionsContainer = document.getElementById('options-container');
+            if (!optionsContainer) return;
+            
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                
+                // تحديد إذا كان هذا الخيار هو الإجابة المختارة
+                if (currentTest.answers[currentTest.currentQuestionIndex] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionElement.innerHTML = `
+                    <input type="radio" id="option-${index}" name="option" value="${index}" 
+                        ${currentTest.answers[currentTest.currentQuestionIndex] === index ? 'checked' : ''}>
+                    <label for="option-${index}">${option}</label>
+                `;
+                
+                optionElement.addEventListener('click', () => {
+                    // إزالة التحديد من جميع الخيارات
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // تحديد الخيار الجديد
+                    optionElement.classList.add('selected');
+                    optionElement.querySelector('input').checked = true;
+                    
+                    // حفظ الإجابة
+                    currentTest.answers[currentTest.currentQuestionIndex] = index;
+                });
+                
+                optionsContainer.appendChild(optionElement);
+            });
+        }
 
-    <!-- شراء الموقع -->
-    <div class="contact-panel" id="cpanel-buy">
-      <label>حدد سعر عرضك</label>
-      <div class="price-row">
-        <input type="number" id="buy-price" placeholder="السعر" min="0">
-        <select id="buy-currency">
-          <option value="EGP">جنيه مصري</option>
-          <option value="USD">دولار أمريكي</option>
-        </select>
-      </div>
-      <label>أي ملاحظات؟</label>
-      <textarea id="buy-note" rows="3" placeholder="أضف أي تفاصيل أو ملاحظات..."></textarea>
-      <button class="contact-send-btn" style="background:var(--green)" onclick="sendBuyOffer()">
-        <i class="fa-solid fa-handshake"></i> إرسال العرض
-      </button>
-      <div id="contact-buy-result"></div>
-    </div>
-  </div>
+        // الانتقال إلى السؤال السابق
+        function goToPreviousQuestion() {
+            if (currentTest.currentQuestionIndex > 0) {
+                currentTest.currentQuestionIndex--;
+                updateQuestionDisplay();
+            }
+        }
 
-  <button class="contact-fab-btn" id="contact-fab-btn" onclick="toggleContactFab()" title="تواصل معنا">
-    <i class="fa-solid fa-message"></i>
-  </button>
-</div>
+        // الانتقال إلى السؤال التالي
+        function goToNextQuestion() {
+            if (currentTest.currentQuestionIndex < currentTest.questions.length - 1) {
+                currentTest.currentQuestionIndex++;
+                updateQuestionDisplay();
+            }
+        }
 
+        // تقديم الاختبار
+        function submitTest() {
+            // إيقاف العداد
+            if (currentTest.timerInterval) {
+                clearInterval(currentTest.timerInterval);
+            }
+            doShowResults();
+        }
 
+        // عرض النتائج الفعلي
+        function doShowResults() {
+            // حساب النتيجة
+            const results = calculateResults();
+            
+            // عرض قسم النتائج
+            document.getElementById('test-section').classList.add('hidden');
+            document.getElementById('results-section').classList.remove('hidden');
+            
+            // تحديث عرض النتائج
+            updateResultsDisplay(results);
+            
+            // انتهى الاختبار: إعادة تشغيل البوبندر
+            // (مؤجل حتى لا تفتح ضغطة "إنهاء الاختبار" إعلاناً)
+            setTimeout(enablePopunder, 0);
+        }
 
-<script src="/js/core.js"></script>
-<script src="/js/match-api.js"></script>
-<script src="/js/questions.js"></script>
-<script src="/js/auth.js"></script>
-<script src="/js/home.js"></script>
-<script src="/js/index-boot.js"></script>
-<script src="/week/suterday/playing-simulation.js"></script>
-<script src="/week/sunday/playing-simulation.js"></script>
-<script src="/week/monday/playing-simulation.js"></script>
-<script src="/week/device.js"></script>
-<script src="/js/week-games.js"></script>
+        // حساب النتائج
+        function calculateResults() {
+            let correct = 0;
+            let wrong = 0;
+            let totalAnsweredCount = 0;
+            
+            // تحليل الإجابات
+            currentTest.questions.forEach((question, index) => {
+                const userAnswer = currentTest.answers[index];
+                
+                if (userAnswer !== null) {
+                    totalAnsweredCount++;
+                    
+                    if (userAnswer === question.correctAnswer) {
+                        correct++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+            
+            const totalQuestions = currentTest.questions.length;
+            const score = totalQuestions > 0 ? (correct / totalQuestions) * 100 : 0;
+            const passed = score >= 60;
+            const certificateEarned = score >= 80;
+            
+            return {
+                correct,
+                wrong,
+                totalAnswered: totalAnsweredCount,
+                totalQuestions,
+                score,
+                passed,
+                certificateEarned
+            };
+        }
+
+        // تحديث عرض النتائج
+        function updateResultsDisplay(results) {
+            // تحديث الأرقام
+            document.getElementById('score-percentage').textContent = `${results.score.toFixed(1)}%`;
+            document.getElementById('correct-answers').textContent = results.correct;
+            document.getElementById('wrong-answers').textContent = results.wrong;
+            document.getElementById('total-answered').textContent = results.totalAnswered;
+            
+            // تحديث رسالة النتيجة
+            let message = '';
+            if (results.passed) {
+                message = `مبروك! لقد نجحت في الاختبار بنسبة ${results.score.toFixed(1)}%. `;
+                
+                if (results.certificateEarned) {
+                    message += 'لقد حصلت على شهادة توفاس!';
+                    document.getElementById('certificate').classList.remove('hidden');
+                    document.getElementById('certificate-score').textContent = `${results.score.toFixed(1)}%`;
+                } else {
+                    document.getElementById('certificate').classList.add('hidden');
+                    message += 'لكنك تحتاج إلى 80% على الأقل للحصول على الشهادة.';
+                }
+            } else {
+                message = `للأسف، لم تحقق نسبة النجاح المطلوبة (60%). نسبتك هي ${results.score.toFixed(1)}%. حاول مرة أخرى!`;
+                document.getElementById('certificate').classList.add('hidden');
+            }
+            
+            document.getElementById('result-message').textContent = message;
+        }
+
+        // عرض الأخطاء
+        function viewMistakes() {
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('mistakes-section').classList.remove('hidden');
+            
+            displayMistakes();
+        }
+
+        // عرض قائمة الأخطاء
+        function displayMistakes() {
+            const mistakesContainer = document.getElementById('mistakes-container');
+            if (!mistakesContainer) return;
+            
+            mistakesContainer.innerHTML = '';
+            
+            currentTest.questions.forEach((question, index) => {
+                const userAnswer = currentTest.answers[index];
+                const isCorrect = userAnswer === question.correctAnswer;
+                
+                if (!isCorrect && userAnswer !== null) {
+                    const mistakeItem = document.createElement('div');
+                    mistakeItem.className = 'mistake-item';
+                    
+                    const answerDetails = `
+                        <div class="answer-item answer-wrong">
+                            <h4>إجابتك:</h4>
+                            <p>${question.options[userAnswer] || 'لم تجب'}</p>
+                        </div>
+                        <div class="answer-item answer-correct">
+                            <h4>الإجابة الصحيحة:</h4>
+                            <p>${question.options[question.correctAnswer]}</p>
+                        </div>
+                    `;
+                    
+                    mistakeItem.innerHTML = `
+                        <div class="mistake-question">السؤال ${index + 1}: ${question.question}</div>
+                        <div class="mistake-answer">
+                            ${answerDetails}
+                        </div>
+                    `;
+                    
+                    mistakesContainer.appendChild(mistakeItem);
+                }
+            });
+            
+            if (mistakesContainer.children.length === 0) {
+                mistakesContainer.innerHTML = `
+                    <div class="mistake-item" style="text-align: center;">
+                        <p>لا توجد أخطاء! جميع إجاباتك صحيحة.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // إعادة الاختبار
+        function retryTest() {
+            document.getElementById('mistakes-section').classList.add('hidden');
+            startTest();
+        }
+
+        // العودة للصفحة الرئيسية
+        function backToHome() {
+            document.getElementById('results-section').classList.add('hidden');
+            document.getElementById('mistakes-section').classList.add('hidden');
+            document.getElementById('hero').classList.remove('hidden');
+            document.getElementById('about').classList.remove('hidden');
+            
+            // إعادة زر الاهتزاز
+            const startBtn = document.getElementById('start-btn');
+            if (startBtn) {
+                startBtn.classList.add('shake');
+            }
+        }
+
+        // العودة للنتائج من صفحة الأخطاء
+        function backToResults() {
+            document.getElementById('mistakes-section').classList.add('hidden');
+            document.getElementById('results-section').classList.remove('hidden');
+        }
+    </script>
 </body>
 </html>
+<style></style>
+<script></script>
+<style></style>
+<script></script>
