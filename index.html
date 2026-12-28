@@ -985,6 +985,11 @@
             .footer .platform-link { padding: 10px; gap: 8px; font-size: .85rem; }
         }
     </style>
+<style>
+        /* لافتة 468×60 بحجمها الأصلي، ولا تظهر على الهواتف */
+        .banner-468 { display: flex; justify-content: center; margin: 10px 0; }
+        @media (max-width: 499px) { .banner-468 { display: none; } }
+    </style>
 </head>
 <body>
     <!-- شريط التنقل -->
@@ -1054,9 +1059,13 @@
         </section>
 
         <!-- إعلان بانر عرض كامل -->
-        <div style="width: 100%; overflow: hidden; text-align: center; margin: 10px 0;"> 
-        <script type="text/javascript"> atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : window.innerWidth || screen.width, 'params' : {} }; </script>
-        <script type="text/javascript" src="https://dcengg.org/22/80991848e8484556412a1666bd8d164f" data-cfasync="false"></script>
+        <div class="banner-468">
+        <script type="text/javascript">
+            if (window.matchMedia('(min-width: 500px)').matches) {
+                window.atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+                document.write('<script type="text/javascript" src="https://dcengg.org/22/80991848e8484556412a1666bd8d164f" data-cfasync="false"><\/script>');
+            }
+        </script>
         </div>
         <!-- معلومات عن الاختبار -->
         <section class="about" id="about">
@@ -1088,9 +1097,13 @@
         </section>
 
         <!-- إعلان بانر عرض كامل -->
-        <div style="width: 100%; overflow: hidden; text-align: center; margin: 10px 0;">
-            <script type="text/javascript"> atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : window.innerWidth || screen.width, 'params' : {} }; </script>
-        <script type="text/javascript" src="https://dcengg.org/22/80991848e8484556412a1666bd8d164f" data-cfasync="false"></script>
+        <div class="banner-468">
+        <script type="text/javascript">
+            if (window.matchMedia('(min-width: 500px)').matches) {
+                window.atOptions = { 'key' : '80991848e8484556412a1666bd8d164f', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+                document.write('<script type="text/javascript" src="https://dcengg.org/22/80991848e8484556412a1666bd8d164f" data-cfasync="false"><\/script>');
+            }
+        </script>
         </div>
         <!-- شاشة الاختبار (ستظهر بعد النقر على ابدأ الاختبار) -->
         <section class="test-section hidden" id="test-section">

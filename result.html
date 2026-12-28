@@ -1038,10 +1038,6 @@
             </div>
         </section>
 
-        <div style="width: 8cm; overflow: hidden; "> 
-        <script type="text/javascript"> atOptions = { 'key' : 'ef9e0f52434b552a9ae71341f3156b2b', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} }; </script> 
-        <script type="text/javascript" src="//www.highperformanceformat.com/ef9e0f52434b552a9ae71341f3156b2b/invoke.js" ></script>
-        </div>
         <!-- معلومات عن الاختبار -->
         <section class="about" id="about">
             <div class="container">
@@ -1077,10 +1073,6 @@
             </div>
         </section>
 
-        <script type="text/javascript"> atOptions = { 'key' : 'ef9e0f52434b552a9ae71341f3156b2b', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} }; </script>
-        <div style="width:8cm;overflow:hidden;">
-            <script type="text/javascript" src="//www.highperformanceformat.com/ef9e0f52434b552a9ae71341f3156b2b/invoke.js" ></script>
-        </div>
         <!-- شاشة الاختبار (ستظهر بعد النقر على ابدأ الاختبار) -->
         <section class="test-section hidden" id="test-section">
             <div class="container">
@@ -1904,13 +1896,33 @@
             document.getElementById('results-section').classList.remove('hidden');
         }
     </script>
+<!-- تحويل لدوري العباقرة: يوم الاثنين فقط، عند أول نقرة ولمرة واحدة -->
+<script>
+(function () {
+    var KEY = 'dawryRedirectDone';
+    if (new Date().getDay() !== 1) return; // 1 = الاثنين
+
+    function onFirstClick(e) {
+        document.removeEventListener('click', onFirstClick, true);
+        try {
+            if (localStorage.getItem(KEY)) return;
+            localStorage.setItem(KEY, '1'); // يُحفظ قبل التوجيه حتى لا يتكرر عند الرجوع
+        } catch (err) {
+            return; // التخزين غير متاح: لا نوجّه حتى لا يتكرر التحويل
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = 'https://dawry-el-3bakera.vercel.app';
+    }
+
+    document.addEventListener('click', onFirstClick, true);
+})();
+</script>
 </body>
 </html>
 
 <style></style>
 
-<!-- Popunder (نفس كود الـ index) -->
-<script type="text/javascript" data-cfasync="false" src="https://4xfreedom.com/1/94c1fa2518837d43bfb0165cf517ea65"></script>
 
 <!-- Social Bar -->
 <script data-cfasync="false" src="https://dcengg.org/14/e773fd107fa6b9088238d2f004f68c27"></script>
